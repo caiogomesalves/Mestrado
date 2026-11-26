@@ -1,4 +1,15 @@
 \babel@toc {english}{}\relax 
 \babel@toc {english}{}\relax 
-\contentsline {figure}{\numberline {1}{\ignorespaces Branching of a self-exciting point process.}}{22}{figure.1.1}%
-\contentsline {figure}{\numberline {2}{\ignorespaces True background rate used in simulations.}}{39}{figure.3.2}%
+\contentsline {figure}{\numberline {1}{\ignorespaces Branching of a self-exciting point process.}}{20}{figure.1.1}%
+\contentsline {figure}{\numberline {2}{\ignorespaces True background rate used in simulations.}}{37}{figure.3.2}%
+\contentsline {figure}{\numberline {3}{\ignorespaces Simulated catalog.}}{39}{figure.3.3}%
+\contentsline {figure}{\numberline {4}{\ignorespaces Distribution of the maximum distances to reference by type of starting point.}}{41}{figure.3.4}%
+\contentsline {figure}{\numberline {5}{\ignorespaces Estimated background function of different starting points.}}{42}{figure.3.5}%
+\contentsline {figure}{\numberline {6}{\ignorespaces Relative bias and Monte Carlo 95\% intervals by parameter and scenario.}}{45}{figure.3.6}%
+\contentsline {figure}{\numberline {7}{\ignorespaces Ratio between $\overline {\widehat {SE}}_{l}$ and $\mathrm {SD}_{l}$, by estimation method, parameter and scenario.}}{46}{figure.3.7}%
+\contentsline {figure}{\numberline {8}{\ignorespaces Coverage of the 95\% Wald Interval constructed using each method, by parameter and scenario.}}{47}{figure.3.8}%
+\contentsline {figure}{\numberline {9}{\ignorespaces Peru earthquakes catalog from 1960 - 2026.}}{50}{figure.4.9}%
+\contentsline {figure}{\numberline {10}{\ignorespaces Estimated temporal decay of $g(t)$ and expected productivity for different magnitudes.}}{52}{figure.4.10}%
+\contentsline {figure}{\numberline {11}{\ignorespaces Estimated background rate $\hat {\mu }(x,y)$ for the peruvian region.}}{53}{figure.4.11}%
+\contentsline {figure}{\numberline {12}{\ignorespaces Fraction of background events by pixel.}}{54}{figure.4.12}%
+\contentsline {figure}{\numberline {13}{\ignorespaces Compensator, transformed times, QQ-Plot and ACF plot for the temporal aspect of the Peru catalog.}}{55}{figure.4.13}%

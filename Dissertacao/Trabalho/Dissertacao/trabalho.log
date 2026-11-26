@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.10.20)  17 NOV 2026 14:26
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.10.20)  26 NOV 2026 16:02
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1207,7 +1207,14 @@ Package hyperref Info: Option `colorlinks' set `true' on input line 94.
 \cftbeforesubfigureskip=\skip288
 \cftsubfigureindent=\skip289
 \cftsubfigurenumwidth=\skip290
-) (./trabalho.aux (./resumos.aux) (./introducao.aux) (./point_processes.aux) (./considfinais.aux) (./apendices.aux) (./anexos.aux))
+) (./trabalho.aux (./resumos.aux) (./introducao.aux) (./point_processes.aux
+
+LaTeX Warning: Label `subsubsec-rel-bias' multiply defined.
+
+
+LaTeX Warning: Label `subsubsec-rel-bias@cref' multiply defined.
+
+) (./considfinais.aux) (./apendices.aux))
 \openout1 = `trabalho.aux'.
 
 LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 51.
@@ -1346,7 +1353,7 @@ Package cleveref Info: loaded `english' language definitions on input line 2.
 
 
 
-] (./trabalho.lot
+{/home/caiogomesalves/.TinyTeX/texmf-dist/fonts/enc/dvips/lm/lm-mathit.enc}{/home/caiogomesalves/.TinyTeX/texmf-dist/fonts/enc/dvips/lm/lm-rm.enc}] (./trabalho.lot
 Package cleveref Info: loaded `english' language definitions on input line 1.
 Package cleveref Info: loaded `english' language definitions on input line 2.
 ) [11
@@ -1368,12 +1375,7 @@ Package microtype Info: Fixing zero \fontdimen 6 for font `U/dsrom/m/n/6'
  [13
 
 
-{/home/caiogomesalves/.TinyTeX/texmf-dist/fonts/enc/dvips/lm/lm-mathit.enc}{/home/caiogomesalves/.TinyTeX/texmf-dist/fonts/enc/dvips/lm/lm-rm.enc}{/home/caiogomesalves/.TinyTeX/texmf-dist/fonts/enc/dvips/lm/lm-mathsy.enc}] (./trabalho.loa) [14
-
-
-] (./trabalho.lol) [15
-
-] (./trabalho.toc
+{/home/caiogomesalves/.TinyTeX/texmf-dist/fonts/enc/dvips/lm/lm-mathsy.enc}] (./trabalho.toc
 Package cleveref Info: loaded `english' language definitions on input line 2.
 Package cleveref Info: loaded `english' language definitions on input line 3.
 Package microtype Info: Fixing zero \fontdimen 6 for font `U/dsrom/m/n/14.4'
@@ -1382,19 +1384,19 @@ Package microtype Info: Fixing zero \fontdimen 6 for font `U/dsrom/m/n/10'
 (microtype)             (new value: 10.0pt) on input line 5.
 Package microtype Info: Fixing zero \fontdimen 6 for font `U/dsrom/m/n/7'
 (microtype)             (new value: 7.0pt) on input line 5.
- [16
+ [14
 
-]) [17]
+]) [15]
 \openout2 = `introducao.aux'.
 
- (./introducao.tex) [18
+ (./introducao.tex) [16
 
 
 
 ]
 \openout2 = `point_processes.aux'.
 
- (./point_processes.tex [19
+ (./point_processes.tex [17
 
 
 
@@ -1405,7 +1407,7 @@ LaTeX Font Info:    External font `lmex10' loaded for size
 (Font)              <5> on input line 29.
 Package microtype Info: Fixing zero \fontdimen 6 for font `U/dsrom/m/n/5'
 (microtype)             (new value: 5.0pt) on input line 29.
-[20
+[18
 
 ]
 Overfull \hbox (41.48409pt too wide) in paragraph at lines 51--52
@@ -1413,26 +1415,26 @@ Overfull \hbox (41.48409pt too wide) in paragraph at lines 51--52
  []
 
 Package cleveref Info: loaded `english' language definitions on input line 81.
-[21]
-<Images/branching_process.pdf, id=289, 429.4506pt x 215.0217pt>
+[19]
+<Images/branching_process.pdf, id=337, 429.4506pt x 215.0217pt>
 File: Images/branching_process.pdf Graphic file (type pdf)
 <use Images/branching_process.pdf>
 Package pdftex.def Info: Images/branching_process.pdf  used on input line 86.
 (pdftex.def)             Requested size: 429.44955pt x 215.02116pt.
 Package cleveref Info: loaded `english' language definitions on input line 103.
- [22 <./Images/branching_process.pdf>]
+ [20 <./Images/branching_process.pdf>]
 Package cleveref Info: loaded `english' language definitions on input line 139.
- [23]
+ [21]
 Package cleveref Info: loaded `english' language definitions on input line 176.
- [24]
+ [22]
 Overfull \hbox (9.49977pt too wide) detected at line 189
 []
  []
 
 Package cleveref Info: loaded `english' language definitions on input line 204.
-[25]
+[23]
 Package cleveref Info: loaded `english' language definitions on input line 214.
- [26] [27
+ [24] [25
 
 ]
 Chapter 2.
@@ -1444,11 +1446,11 @@ Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `lmtt' (encoding: T1).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
- [28
+ [26
 
 ]
 Package cleveref Info: loaded `english' language definitions on input line 264.
- [29]
+ [27]
 ! Misplaced alignment tab character &.
 l.295 ...\Delta t_{ij})f(s_{j} - s_{i};m_{i})) = &
                                                   \underbrace{\log(\kappa(m_...
@@ -1460,7 +1462,7 @@ you're probably due for more error messages, and you
 might try typing `S' now just to see what is salvageable.
 
 Package cleveref Info: loaded `english' language definitions on input line 299.
-[30]
+[28]
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 (hyperref)                removing `math shift' on input line 300.
@@ -1470,78 +1472,189 @@ Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 (hyperref)                removing `math shift' on input line 300.
 
 Package cleveref Info: loaded `english' language definitions on input line 332.
-[31]
+[29]
 Package cleveref Info: loaded `english' language definitions on input line 391.
- [32]
+ [30]
 Package cleveref Info: loaded `english' language definitions on input line 408.
+ [31]
+Package cleveref Info: loaded `english' language definitions on input line 483.
+ [32]
+Package cleveref Info: loaded `english' language definitions on input line 510.
  [33]
-Package cleveref Info: loaded `english' language definitions on input line 482.
- [34]
-Package cleveref Info: loaded `english' language definitions on input line 509.
- [35]
-Package cleveref Info: loaded `english' language definitions on input line 525.
- [36] [37
+Package cleveref Info: loaded `english' language definitions on input line 526.
+ [34] [35
 
 ]
 Chapter 3.
-<Images/real_background.pdf, id=469, 289.08pt x 289.08pt>
+<Images/real_background.pdf, id=516, 289.08pt x 289.08pt>
 File: Images/real_background.pdf Graphic file (type pdf)
 <use Images/real_background.pdf>
-Package pdftex.def Info: Images/real_background.pdf  used on input line 548.
+Package pdftex.def Info: Images/real_background.pdf  used on input line 549.
 (pdftex.def)             Requested size: 289.07928pt x 289.07928pt.
-[38
+[36
 
 ]
+
+! LaTeX Error: Unicode character ̈ (U+0308)
+               not set up for use with LaTeX.
+
+See the LaTeX manual or LaTeX Companion for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.565 ... L1 difference (\citeonline{devroye_1985}
+                                                  ) and the Brier Score, def...
+You may provide a definition with
+\DeclareUnicodeCharacter 
+
+Package cleveref Info: loaded `english' language definitions on input line 576.
+[37 <./Images/real_background.pdf>]
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <17.28> on input line 574.
+(Font)              <17.28> on input line 577.
 Package microtype Info: Fixing zero \fontdimen 6 for font `U/dsrom/m/n/17.28'
-(microtype)             (new value: 17.28pt) on input line 574.
+(microtype)             (new value: 17.28pt) on input line 577.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 574.
+(hyperref)                removing `math shift' on input line 577.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\theta' on input line 574.
+(hyperref)                removing `\theta' on input line 577.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `superscript' on input line 574.
+(hyperref)                removing `superscript' on input line 577.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 574.
+(hyperref)                removing `math shift' on input line 577.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 574.
+(hyperref)                removing `math shift' on input line 577.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\mu' on input line 574.
+(hyperref)                removing `\mu' on input line 577.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `superscript' on input line 574.
+(hyperref)                removing `superscript' on input line 577.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 574.
+(hyperref)                removing `math shift' on input line 577.
 
-Package cleveref Info: loaded `english' language definitions on input line 580.
-[39 <./Images/real_background.pdf>]
-Package cleveref Info: loaded `english' language definitions on input line 584.
+<Images/catalog_sim.pdf, id=539, 433.62pt x 361.35pt>
+File: Images/catalog_sim.pdf Graphic file (type pdf)
+<use Images/catalog_sim.pdf>
+Package pdftex.def Info: Images/catalog_sim.pdf  used on input line 594.
+(pdftex.def)             Requested size: 433.61894pt x 361.34912pt.
+Package cleveref Info: loaded `english' language definitions on input line 603.
+[38]
+Package cleveref Info: loaded `english' language definitions on input line 606.
+ [39 <./Images/catalog_sim.pdf>]
+<Images/dist_sens.pdf, id=560, 578.16pt x 433.62pt>
+File: Images/dist_sens.pdf Graphic file (type pdf)
+<use Images/dist_sens.pdf>
+Package pdftex.def Info: Images/dist_sens.pdf  used on input line 640.
+(pdftex.def)             Requested size: 433.61893pt x 325.2142pt.
+Package cleveref Info: loaded `english' language definitions on input line 645.
  [40]
+<Images/comp_background.pdf, id=566, 433.62pt x 433.62pt>
+File: Images/comp_background.pdf Graphic file (type pdf)
+<use Images/comp_background.pdf>
+Package pdftex.def Info: Images/comp_background.pdf  used on input line 649.
+(pdftex.def)             Requested size: 346.89647pt x 346.89647pt.
+Package cleveref Info: loaded `english' language definitions on input line 662.
+ [41 <./Images/dist_sens.pdf>]
+Package cleveref Info: loaded `english' language definitions on input line 673.
+ [42 <./Images/comp_background.pdf>]
+Package cleveref Info: loaded `english' language definitions on input line 744.
+ [43]
+<Images/comp_rel_bias.pdf, id=605, 578.16pt x 578.16pt>
+File: Images/comp_rel_bias.pdf Graphic file (type pdf)
+<use Images/comp_rel_bias.pdf>
+Package pdftex.def Info: Images/comp_rel_bias.pdf  used on input line 792.
+(pdftex.def)             Requested size: 433.61893pt x 433.61893pt.
+Package cleveref Info: loaded `english' language definitions on input line 797.
+ [44]
+Package cleveref Info: loaded `english' language definitions on input line 820.
+ [45 <./Images/comp_rel_bias.pdf>]
+<Images/se_sd_ratio.pdf, id=625, 1300.86pt x 867.24pt>
+File: Images/se_sd_ratio.pdf Graphic file (type pdf)
+<use Images/se_sd_ratio.pdf>
+Package pdftex.def Info: Images/se_sd_ratio.pdf  used on input line 830.
+(pdftex.def)             Requested size: 429.28513pt x 286.1901pt.
+Package cleveref Info: loaded `english' language definitions on input line 835.
+ [46 <./Images/se_sd_ratio.pdf>]
+<Images/cob_hess.pdf, id=639, 1300.86pt x 867.24pt>
+File: Images/cob_hess.pdf Graphic file (type pdf)
+<use Images/cob_hess.pdf>
+Package pdftex.def Info: Images/cob_hess.pdf  used on input line 839.
+(pdftex.def)             Requested size: 429.28513pt x 286.1901pt.
+Package cleveref Info: loaded `english' language definitions on input line 867.
+ [47 <./Images/cob_hess.pdf>]
+Package cleveref Info: loaded `english' language definitions on input line 891.
+ [48]
 Chapter 4.
-) [41
+[49
 
 ]
+<Images/peru_catalog.pdf, id=671, 578.16pt x 578.16pt>
+File: Images/peru_catalog.pdf Graphic file (type pdf)
+<use Images/peru_catalog.pdf>
+Package pdftex.def Info: Images/peru_catalog.pdf  used on input line 913.
+(pdftex.def)             Requested size: 433.61893pt x 433.61893pt.
+Package cleveref Info: loaded `english' language definitions on input line 917.
+ [50 <./Images/peru_catalog.pdf>]
+Package cleveref Info: loaded `english' language definitions on input line 956.
+ [51]
+<Images/kernels.pdf, id=691, 650.43pt x 505.89pt>
+File: Images/kernels.pdf Graphic file (type pdf)
+<use Images/kernels.pdf>
+Package pdftex.def Info: Images/kernels.pdf  used on input line 959.
+(pdftex.def)             Requested size: 487.8213pt x 379.41655pt.
+
+Overfull \hbox (32.8213pt too wide) in paragraph at lines 959--960
+[][] 
+ []
+
+<Images/background_peru.pdf, id=693, 542.025pt x 469.755pt>
+File: Images/background_peru.pdf Graphic file (type pdf)
+<use Images/background_peru.pdf>
+Package pdftex.def Info: Images/background_peru.pdf  used on input line 966.
+(pdftex.def)             Requested size: 433.62057pt x 375.80452pt.
+Package cleveref Info: loaded `english' language definitions on input line 967.
+[52 <./Images/kernels.pdf>]
+<Images/frac_background_peru.pdf, id=705, 542.025pt x 469.755pt>
+File: Images/frac_background_peru.pdf Graphic file (type pdf)
+<use Images/frac_background_peru.pdf>
+Package pdftex.def Info: Images/frac_background_peru.pdf  used on input line 973.
+(pdftex.def)             Requested size: 433.62057pt x 375.80452pt.
+Package cleveref Info: loaded `english' language definitions on input line 981.
+ [53 <./Images/background_peru.pdf>]
+Package cleveref Info: loaded `english' language definitions on input line 985.
+ [54 <./Images/frac_background_peru.pdf>]
+<Images/geral_resid_temp_peru.pdf, id=729, 578.16pt x 578.16pt>
+File: Images/geral_resid_temp_peru.pdf Graphic file (type pdf)
+<use Images/geral_resid_temp_peru.pdf>
+Package pdftex.def Info: Images/geral_resid_temp_peru.pdf  used on input line 988.
+(pdftex.def)             Requested size: 462.52863pt x 462.52863pt.
+
+Overfull \hbox (7.52863pt too wide) in paragraph at lines 988--989
+[][] 
+ []
+
+)
+Package cleveref Info: loaded `english' language definitions on input line 229.
+ [55 <./Images/geral_resid_temp_peru.pdf>]
 \openout2 = `considfinais.aux'.
 
  (./considfinais.tex
 Chapter 5.
-) [42
+) [56
 
 
 
@@ -1552,15 +1665,41 @@ Chapter 5.
 
 
 bibitemlist
-[43
+
+! LaTeX Error: Unicode character ̈ (U+0308)
+               not set up for use with LaTeX.
+
+See the LaTeX manual or LaTeX Companion for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.61 
+     
+You may provide a definition with
+\DeclareUnicodeCharacter 
+
+
+! LaTeX Error: Unicode character ₁ (U+2081)
+               not set up for use with LaTeX.
+
+See the LaTeX manual or LaTeX Companion for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.61 
+     
+You may provide a definition with
+\DeclareUnicodeCharacter 
+
+[57
 
 
 
 ]
-Package cleveref Info: loaded `english' language definitions on input line 152.
- [44])
+Package cleveref Info: loaded `english' language definitions on input line 150.
+ [58])
 Package cleveref Info: loaded `english' language definitions on input line 266.
- [45] [46
+ [59] [60
 
 
 ]
@@ -1592,84 +1731,57 @@ Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 (hyperref)                removing `math shift' on input line 1.
 
-[47
+[61
 
 
 ]
 Package cleveref Info: loaded `english' language definitions on input line 36.
- [48]
+ [62]
 APPENDIX B.
-[49
+[63
 
 ])
 Package cleveref Info: loaded `english' language definitions on input line 266.
- [50] [51
-
-
-
-
-]
-\openout2 = `anexos.aux'.
-
- (./anexos.tex
-ANNEX A.
-
-Package lipsum Warning: Unknown language 'latin'. Hyphenation patterns for
-(lipsum)                'english' will be used instead.
-
-[52
-
-
-]
-ANNEX B.
-[53
-
-]
-ANNEX C.
-) [54
-
-]
+ [64]
 \tf@lof=\write6
 \openout6 = `trabalho.lof'.
 
 \tf@lot=\write7
 \openout7 = `trabalho.lot'.
 
-\tf@loa=\write8
-\openout8 = `trabalho.loa'.
-
-\tf@lol=\write9
-\openout9 = `trabalho.lol'.
-
-\tf@toc=\write10
-\openout10 = `trabalho.toc'.
+\tf@toc=\write8
+\openout8 = `trabalho.toc'.
 
  
 enddocument/afterlastpage (AED): lastpage setting LastPage.
 (./trabalho.aux
 Package cleveref Info: loaded `english' language definitions on input line 17.
 Package cleveref Info: loaded `english' language definitions on input line 18.
- (./resumos.aux) (./introducao.aux) (./point_processes.aux) (./considfinais.aux) (./apendices.aux) (./anexos.aux))
+ (./resumos.aux) (./introducao.aux) (./point_processes.aux) (./considfinais.aux) (./apendices.aux))
  ***********
 LaTeX2e <2026-06-01>
 L3 programming layer <2020/03/25>
  ***********
+
+
+LaTeX Warning: There were multiply-defined labels.
+
 Package rerunfilecheck Info: File `trabalho.brf' has not changed.
-(rerunfilecheck)             Checksum: ABE464EBC8FF9954DEDDBE668EACE91B;1739.
+(rerunfilecheck)             Checksum: CC7ED1E065FD4CD039BD34FA8F981838;1887.
  ) 
 Here is how much of TeX's memory you used:
- 36456 strings out of 468997
- 669519 string characters out of 5455098
- 1380351 words of memory out of 5000000
- 64445 multiletter control sequences out of 15000+600000
- 776196 words of font info for 294 fonts, out of 8000000 for 9000
+ 36654 strings out of 468997
+ 673850 string characters out of 5455098
+ 1384351 words of memory out of 5000000
+ 64592 multiletter control sequences out of 15000+600000
+ 777274 words of font info for 306 fonts, out of 8000000 for 9000
  36 hyphenation exceptions out of 8191
- 117i,23n,121p,1351b,1000s stack positions out of 10000i,1000n,20000p,200000b,200000s
- </home/caiogomesalves/.TinyTeX/texmf-var/fonts/pk/ljfour/public/mathabx/matha10.600pk> </home/caiogomesalves/.TinyTeX/texmf-var/fonts/pk/ljfour/public/mathabx/matha12.1244pk> </home/caiogomesalves/.TinyTeX/texmf-var/fonts/pk/ljfour/public/mathabx/matha12.864pk> </home/caiogomesalves/.TinyTeX/texmf-var/fonts/pk/ljfour/public/mathabx/matha6.600pk> </home/caiogomesalves/.TinyTeX/texmf-var/fonts/pk/ljfour/public/mathabx/mathx10.720pk> </home/caiogomesalves/.TinyTeX/texmf-var/fonts/pk/ljfour/public/mathabx/matha12.600pk> </home/caiogomesalves/.TinyTeX/texmf-var/fonts/pk/ljfour/public/mathabx/matha8.600pk></home/caiogomesalves/.TinyTeX/texmf-dist/fonts/type1/public/doublestroke/dsrom12.pfb></home/caiogomesalves/.TinyTeX/texmf-dist/fonts/type1/public/lm/lmbx10.pfb></home/caiogomesalves/.TinyTeX/texmf-dist/fonts/type1/public/lm/lmbx12.pfb></home/caiogomesalves/.TinyTeX/texmf-dist/fonts/type1/public/lm/lmmi10.pfb></home/caiogomesalves/.TinyTeX/texmf-dist/fonts/type1/public/lm/lmmi12.pfb></home/caiogomesalves/.TinyTeX/texmf-dist/fonts/type1/public/lm/lmmi6.pfb></home/caiogomesalves/.TinyTeX/texmf-dist/fonts/type1/public/lm/lmmi7.pfb></home/caiogomesalves/.TinyTeX/texmf-dist/fonts/type1/public/lm/lmmi8.pfb></home/caiogomesalves/.TinyTeX/texmf-dist/fonts/type1/public/lm/lmr10.pfb></home/caiogomesalves/.TinyTeX/texmf-dist/fonts/type1/public/lm/lmr12.pfb></home/caiogomesalves/.TinyTeX/texmf-dist/fonts/type1/public/lm/lmr6.pfb></home/caiogomesalves/.TinyTeX/texmf-dist/fonts/type1/public/lm/lmr7.pfb></home/caiogomesalves/.TinyTeX/texmf-dist/fonts/type1/public/lm/lmr8.pfb></home/caiogomesalves/.TinyTeX/texmf-dist/fonts/type1/public/lm/lmri10.pfb></home/caiogomesalves/.TinyTeX/texmf-dist/fonts/type1/public/lm/lmri12.pfb></home/caiogomesalves/.TinyTeX/texmf-dist/fonts/type1/public/lm/lmss12.pfb></home/caiogomesalves/.TinyTeX/texmf-dist/fonts/type1/public/lm/lmss17.pfb></home/caiogomesalves/.TinyTeX/texmf-dist/fonts/type1/public/lm/lmssbx10.pfb></home/caiogomesalves/.TinyTeX/texmf-dist/fonts/type1/public/lm/lmsy10.pfb></home/caiogomesalves/.TinyTeX/texmf-dist/fonts/type1/public/lm/lmsy6.pfb></home/caiogomesalves/.TinyTeX/texmf-dist/fonts/type1/public/lm/lmsy8.pfb></home/caiogomesalves/.TinyTeX/texmf-dist/fonts/type1/public/lm/lmtt12.pfb>
-Output written on trabalho.pdf (54 pages, 733781 bytes).
+ 117i,23n,121p,1271b,1027s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ </home/caiogomesalves/.TinyTeX/texmf-var/fonts/pk/ljfour/public/mathabx/matha10.600pk> </home/caiogomesalves/.TinyTeX/texmf-var/fonts/pk/ljfour/public/mathabx/matha12.1244pk> </home/caiogomesalves/.TinyTeX/texmf-var/fonts/pk/ljfour/public/mathabx/matha7.600pk> </home/caiogomesalves/.TinyTeX/texmf-var/fonts/pk/ljfour/public/mathabx/mathx10.600pk> </home/caiogomesalves/.TinyTeX/texmf-var/fonts/pk/ljfour/public/mathabx/matha12.864pk> </home/caiogomesalves/.TinyTeX/texmf-var/fonts/pk/ljfour/public/mathabx/matha6.600pk> </home/caiogomesalves/.TinyTeX/texmf-var/fonts/pk/ljfour/public/mathabx/matha8.600pk> </home/caiogomesalves/.TinyTeX/texmf-var/fonts/pk/ljfour/public/mathabx/matha12.600pk> </home/caiogomesalves/.TinyTeX/texmf-var/fonts/pk/ljfour/public/mathabx/mathx10.720pk></home/caiogomesalves/.TinyTeX/texmf-dist/fonts/type1/public/doublestroke/dsrom12.pfb></home/caiogomesalves/.TinyTeX/texmf-dist/fonts/type1/public/lm/lmbx10.pfb></home/caiogomesalves/.TinyTeX/texmf-dist/fonts/type1/public/lm/lmbx12.pfb></home/caiogomesalves/.TinyTeX/texmf-dist/fonts/type1/public/lm/lmmi10.pfb></home/caiogomesalves/.TinyTeX/texmf-dist/fonts/type1/public/lm/lmmi12.pfb></home/caiogomesalves/.TinyTeX/texmf-dist/fonts/type1/public/lm/lmmi6.pfb></home/caiogomesalves/.TinyTeX/texmf-dist/fonts/type1/public/lm/lmmi7.pfb></home/caiogomesalves/.TinyTeX/texmf-dist/fonts/type1/public/lm/lmmi8.pfb></home/caiogomesalves/.TinyTeX/texmf-dist/fonts/type1/public/lm/lmr10.pfb></home/caiogomesalves/.TinyTeX/texmf-dist/fonts/type1/public/lm/lmr12.pfb></home/caiogomesalves/.TinyTeX/texmf-dist/fonts/type1/public/lm/lmr6.pfb></home/caiogomesalves/.TinyTeX/texmf-dist/fonts/type1/public/lm/lmr7.pfb></home/caiogomesalves/.TinyTeX/texmf-dist/fonts/type1/public/lm/lmr8.pfb></home/caiogomesalves/.TinyTeX/texmf-dist/fonts/type1/public/lm/lmri10.pfb></home/caiogomesalves/.TinyTeX/texmf-dist/fonts/type1/public/lm/lmri12.pfb></home/caiogomesalves/.TinyTeX/texmf-dist/fonts/type1/public/lm/lmss12.pfb></home/caiogomesalves/.TinyTeX/texmf-dist/fonts/type1/public/lm/lmss17.pfb></home/caiogomesalves/.TinyTeX/texmf-dist/fonts/type1/public/lm/lmssbx10.pfb></home/caiogomesalves/.TinyTeX/texmf-dist/fonts/type1/public/lm/lmsy10.pfb></home/caiogomesalves/.TinyTeX/texmf-dist/fonts/type1/public/lm/lmsy6.pfb></home/caiogomesalves/.TinyTeX/texmf-dist/fonts/type1/public/lm/lmsy8.pfb></home/caiogomesalves/.TinyTeX/texmf-dist/fonts/type1/public/lm/lmtt12.pfb>
+Output written on trabalho.pdf (64 pages, 11056142 bytes).
 PDF statistics:
- 1034 PDF objects out of 1200 (max. 8388607)
- 817 compressed objects within 9 object streams
- 207 named destinations out of 1000 (max. 500000)
- 82855 words of extra memory for PDF output out of 89155 (max. 10000000)
+ 1304 PDF objects out of 1440 (max. 8388607)
+ 1043 compressed objects within 11 object streams
+ 246 named destinations out of 1000 (max. 500000)
+ 82950 words of extra memory for PDF output out of 89155 (max. 10000000)
 

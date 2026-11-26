@@ -252,7 +252,7 @@ soma_rho_pix <- as.matrix(sparseMatrix(i = ix_ev, j = iy_ev, x = ev$rho_bg, dims
 rho_ag <- ifelse(O_ag > 0, agregar(soma_rho_pix, AGREGAR) / O_ag, NA)
 
 #====Resumo====
-resumo <- list(
+resumo_res_peru <- list(
     n_eventos            = n,
     Lambda_T_vs_n        = c(Lambda_T = Lambda_T, n = n, z = z_total),
     KS_com_FS            = c(D = unname(tempo_fs$ks$statistic), p = tempo_fs$ks$p.value),
@@ -265,7 +265,7 @@ resumo <- list(
     rho_por_dist_borda   = data.frame(faixa = levels(faixa), n = n_faixa, rho_medio = as.numeric(rho_faixa)),
     frac_background      = mean(ev$rho_bg)
 )
-cat("\n===== RESUMO =====\n"); print(resumo)
+cat("\n===== RESUMO =====\n"); print(resumo_res_peru)
 
 #====Figuras====
 paleta_div <- colorRampPalette(c("#2166AC", "#F7F7F7", "#B2182B"))(101)
@@ -291,29 +291,29 @@ pdf(ARQ_PDF, width = 9.5, height = 7)
 # --- Temporal: visão geral
 par(mfrow = c(2, 2), mar = c(4.2, 4.2, 3, 1))
 anos_ev <- ev$time / 365.25
-plot(anos_ev, seq_len(n), type = "l", lwd = 2, xlab = "Anos desde o início", ylab = "Eventos acumulados",
-     main = "N(t) observado vs. compensador")
+plot(anos_ev, seq_len(n), type = "l", lwd = 2, xlab = "Years since beginning", ylab = "Cumulated events",
+     main = "Observed N(t) vs. compensator")
 lines(anos_ev, tempo_fs$tau, col = 2, lwd = 2, lty = 2)
-legend("topleft", c("Observado N(t)", expression(hat(Lambda)(t))), col = c(1, 2), lty = c(1, 2), lwd = 2, bty = "n")
+legend("topleft", c("Observed N(t)", expression(hat(Lambda)(t))), col = c(1, 2), lty = c(1, 2), lwd = 2, bty = "n")
 plot(tempo_fs$tau, seq_len(n), type = "l", lwd = 2, xlab = expression(tau[j]), ylab = "j",
-     main = "Tempos transformados (esperado: diagonal)")
+     main = "Transformed times")
 abline(0, 1, col = 2, lty = 2)
 lines(tempo_fs$tau, tempo_fs$tau + 1.36 * sqrt(n), col = "grey50", lty = 3)
 lines(tempo_fs$tau, tempo_fs$tau - 1.36 * sqrt(n), col = "grey50", lty = 3)
 Uo <- sort(tempo_fs$U)
-plot(ppoints(n), Uo, pch = 20, cex = 0.4, xlab = "Quantis U(0,1)", ylab = expression(U[j] ~ ordenado),
-     main = sprintf("QQ-plot de U_j (KS: D=%.3f, p=%.3g)", tempo_fs$ks$statistic, tempo_fs$ks$p.value))
+plot(ppoints(n), Uo, pch = 20, cex = 0.4, xlab = "Quantiles from U(0,1)", ylab = expression(Ordered ~ U[j]),
+     main = sprintf("QQ-plot of U_j (KS: D=%.3f, p=%.3g)", tempo_fs$ks$statistic, tempo_fs$ks$p.value))
 abline(0, 1, col = 2)
-acf(tempo_fs$U, lag.max = 30, main = sprintf("ACF de U_j (Ljung-Box p=%.3g)", tempo_fs$lb$p.value))
+acf(tempo_fs$U, lag.max = 30, main = sprintf("ACF of U_j (Ljung-Box p=%.3g)", tempo_fs$lb$p.value))
 
 # --- Temporal: janelas
 par(mfrow = c(2, 1), mar = c(4.2, 4.2, 3, 1))
-plot(anos_centro, O_t, type = "h", lwd = 4, col = "grey60", xlab = "Anos desde o início",
-     ylab = "Eventos por janela", main = "Observado (barras) vs. esperado (linha)")
+plot(anos_centro, O_t, type = "h", lwd = 4, col = "grey60", xlab = "Years from begining",
+     ylab = "Events by window", main = "Observed (bars) vs. expected (line)")
 lines(anos_centro, E_t, col = 2, lwd = 2)
 plot(anos_centro, R_t, type = "h", lwd = 4, col = ifelse(abs(R_t) > 2, 2, "grey60"),
-     xlab = "Anos desde o início", ylab = "Resíduo de Pearson",
-     main = "Resíduos de Pearson por janela (|R| > 2 em vermelho)")
+     xlab = "Years from begining", ylab = "Pearson residues",
+     main = "Pearson residues by window (|R| > 2 in red)")
 abline(h = c(-2, 0, 2), lty = c(3, 1, 3))
 
 # --- Comparação F_S real vs. F_S = 1

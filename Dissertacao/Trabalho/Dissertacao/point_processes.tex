@@ -263,7 +263,7 @@ Using this, each kernel has weight $w_{j} = \frac{\rho_{j}}{T\,c_{j}}$. Each eve
     \end{split}
 \end{equation}
 
-In the $k$-th iteration of the algorithm, the E-Step uses $\tilde{\mu}^{(k)}(x,y)$ calculated at the end of the previous iteration using $\rho^{(k - 1)}$, and the value for the conditional intensity function is calculated as
+In the $k$-th iteration of the algorithm, the E-step uses $\tilde{\mu}^{(k)}(x,y)$ calculated at the end of the previous iteration using $\rho^{(k - 1)}$, and the value for the conditional intensity function is calculated as
 \begin{equation*}
     \lambda_{j}^{(k)} = \tilde{\mu}_{j}^{(k)}(x_{j},y_{j}) + \sum_{i<j}\kappa(m_{i})g(t_{j} - t_{i})f(x_{j} - x_{i}, y_{j} - y_{i}; m_{i}),
 \end{equation*}
@@ -276,7 +276,7 @@ In the $k$-th iteration of the algorithm, the E-Step uses $\tilde{\mu}^{(k)}(x,y
     \end{split}
 \end{equation*}
 
-These values are then provided for the M-Step as the latent probabilities that event $j$ is a background event. In the first iteration (when $k = 0$) the value for $\tilde{\mu}^{(0)}(x_{j},y_{j})$ is $\frac{n}{T|S|}$ for all events.
+These values are then provided for the M-step as the latent probabilities that event $j$ is a background event. In the first iteration (when $k = 0$) the value for $\tilde{\mu}^{(0)}(x_{j},y_{j})$ is $\frac{n}{T|S|}$ for all events.
 
 \subsection{M-Step}
 \label{subsec-m-step}
@@ -295,7 +295,7 @@ The logarithmic part of the $Q_{\theta}$ function can be separated into independ
   l_{Q_{\theta}} = \log(\kappa(m_{i})g(\Delta t_{ij})f(s_{j} - s_{i};m_{i})) = &\underbrace{\log(\kappa(m_{i}))}_{A,\alpha} + \underbrace{\log(g(\Delta t_{ij}))}_{c,p} + \underbrace{\log(f(s_{j} - s_{i};m_{i}))}_{D,\gamma,q},
 \end{equation*}
 
-\noindent where $A$ and $\alpha$ are responsible for the productivity, $c$ and $p$ for the temporal aspects of the process and $D$, $\gamma$ and $q$ for the spatial distribution. This makes the derivatives in relation to each variable in $\theta$ to be dependent only of itself and the other variables in it's block, in a way that the parameters only interfere on the aspects they are supposed to control. If approximation methods for the gradient based in finite differences are used, the resulting hessian matrix will have crossed terms close to 0, but not really 0.
+\noindent where $A$ and $\alpha$ are responsible for the productivity, $c$ and $p$ for the temporal aspects of the process and $D$, $\gamma$ and $q$ for the spatial distribution. This makes the derivatives in relation to each variable in $\theta$ to be dependent only of itself and the other variables in it's block, in a way that the parameters only interfere on the aspects they are supposed to control. If approximation methods for the gradient based in finite differences are used, the resulting Hessian matrix will have crossed terms close to 0, but not really 0.
 
 \subsubsection{Analytical Gradient for $Q$}
 \label{subsubsec-gradient-q}
@@ -317,7 +317,7 @@ The compensator term for $Q_{\theta}$, given by $\sum_{i}\kappa(m_{i})$, depends
     &\frac{\partial}{\partial A}\sum_{i}\kappa(m_{i}) = \sum_{i}\exp(\alpha\Delta m_{i}), &\frac{\partial}{\partial \alpha}\sum_{i}\kappa(m_{i}) = \sum_{i}A\Delta m_{i}\exp(\alpha\Delta m_{i}).
 \end{align}
 
-When we combine the expressions in Equations \eqref{eq-grad-lq} and \eqref{eq-grad-comp}, with the probabilities calculated in the E-Step $\rho_{ij}$, we have an complete expresion for the gradient of the $Q_{\theta}$ function, given by
+When we combine the expressions in Equations \eqref{eq-grad-lq} and \eqref{eq-grad-comp}, with the probabilities calculated in the E-step $\rho_{ij}$, we have an complete expresion for the gradient of the $Q_{\theta}$ function, given by
 \begin{equation}
   \label{eq-grad-q}
   \begin{split}
@@ -381,13 +381,13 @@ Given some fixed $\mu(x,y)$, the M-step in $\theta$ is a real M-step in the sens
 \section{Quantification of Uncertainty}
 \label{sec-uncertainty}
 
-At the end of the M-Step, the hessian matrix is the information of the complete data, conditional in the estimated probabilities $\rho_{j}$. According to \citeonline{louis_1982}, the observed information underestimates the uncertainty, because it does not take in consideration the loss in information the estimation of the latent quantities cause. Using the author's method, we can subtract the information lost by the latent quantities using
+At the end of the M-step, the Hessian matrix is the information of the complete data, conditional in the estimated probabilities $\rho_{j}$. According to \citeonline{louis_1982}, the observed information underestimates the uncertainty, because it does not take in consideration the loss in information the estimation of the latent quantities cause. Using the author's method (Louis Information), we can subtract the information lost by the latent quantities using
 \begin{equation}
   \label{eq-inf-obser}
-  I_{\text{obs}}(\hat{\theta}) = \mathds{E}\left[- \nabla^{2}\log(L_{c})\, | \, \text{data}\right] - \text{Var}\left[\nabla\log(L_{c})\, | \,\text{data}\right],
+  I_{\text{obs}}(\hat{\theta}) = \mathds{E}\left[- \nabla^{2}\log(L_{c})\, | \, \text{data}\right] - \text{Var}\left[\nabla\log(L_{c})\, | \,\text{data}\right] + \nabla\log(L_{c})\nabla\log(L_{c})^{\top},
 \end{equation}
 
-\noindent where $\mathds{E}\left[- \nabla^{2}\log(L_{c})\, | \, \text{data}\right] = -\nabla^{2}Q$, the hessian matrix returned at the end of the M-Step. Conditional in the data, the variables $u_{j}$ are independent, with $P(u_{j} = 0) = \rho_{j}$ and $P(u_{j} = i) = \rho_{ij}$. Let $\pi_{ji}$ be that probability and $s_{jk}$ the score of the k-th term of the event $j$. The variance term of the observed information become
+\noindent where $\mathds{E}\left[- \nabla^{2}\log(L_{c})\, | \, \text{data}\right] = -\nabla^{2}Q$ is the Hessian matrix returned at the end of the M-step and $\nabla\log(L_{c})$ is the score vector for the complete data, having value 0 in the converged $\hat{\theta}$. Conditional in the data, the variables $u_{j}$ are independent, with $P(u_{j} = 0) = \rho_{j}$ and $P(u_{j} = i) = \rho_{ij}$. Let $\pi_{ji}$ be that probability and $s_{jk}$ the score of the k-th term of the event $j$. The variance term of the observed information become
 \begin{equation}
   \label{eq-var-latent}
   \mathrm{Var}\big[\nabla\log L_c | \text{data}\big] = \sum_{j}\left[\sum_{k}\pi_{jk}\,s_{jk}s_{jk}^{\top} - \left(\sum_{k}\pi_{jk}s_{jk}\right)\left(\sum_{k}\pi_{jk}s_{jk}\right)^{\top}\right],
@@ -395,7 +395,7 @@ At the end of the M-Step, the hessian matrix is the information of the complete 
 
 \noindent which is a pairwise sum that can be calculated using the gradients given by Equation \eqref{eq-grad-q}. The estimated covariance matrix is the inverse of the observed information matrix, and the standard errors for $\hat{\theta}$ is the square root of the diagonal of the inversed information matrix, and are conditional in $\hat{\mu}(x,y)$, $\hat{b}$ and $M_{0}$.
 
-Two other strategies to estimate the standard errors can be used: the first one is to consider directly the hessian matrix returned by the M-Step, calculated using the analytical gradient of $Q$ and some finite differences method. This underestimates the variability of $\hat{\theta}$, but is less noticeable as the number of observations grow, making the estimation of the errors for big catalogs more reliable and direct. The other is to simulate $B$ catalogs using the estimated values of $\hat{\theta}$ and $\hat{\mu}(x,y)$, use them to estimate again the parameters, and using these bootstrap estimates to estimate the empirical standard errors and percentiles.
+Two other strategies to estimate the standard errors can be used: the first one is to consider directly the Hessian matrix returned by the M-step, calculated using the analytical gradient of $Q$ and some finite differences method. This underestimates the variability of $\hat{\theta}$, but is less noticeable as the number of observations grow, making the estimation of the errors for big catalogs more reliable and direct. The other is to simulate $B$ catalogs using the estimated values of $\hat{\theta}$ and $\hat{\mu}(x,y)$, use them to estimate again the parameters, and using these bootstrap estimates to estimate the empirical standard errors and percentiles.
 
 \section{Computational Implementation}
 \label{sec-comput-impl}
@@ -404,7 +404,7 @@ The proposed method was implemented in the R programming language, version 4.6.1
 
 As the parametric space of $\theta$ have restrictions ($A, \alpha, c, D, \gamma$ must be greater than 0, and $p, q$ must be greater than 1), the optimization method chosen was the L-BFGS-B (Limited-memory Broyden-Fletcher-Goldfarb-Shanno with Box constraints), as it uses the analytical gradient of the objective function, and allows the imposition of box constraints that restrict the search space. In the \texttt{ETAS} package there are no restrictions to the search space, and in some cases the algorithm can give estimates outside the possible range, making so that the optimization never stops and needing to terminate the process manually.
 
-The EMS algorithm has a compound stopping criterion, wich evaluates a relative plus absolute change in both $\hat{\mu}^{(k)}(x,y)$ and $\hat{\theta}^{(k)}$ that preserves the difference in scale that the parameters may have, verifying if $|\hat{\mu}^{(k+1)}(x,y) - \hat{\mu}^{(k)}(x,y)| < \epsilon_{\mu}$ and $|\hat{\theta}^{(k+1)} - \hat{\theta}^{(k)}| < \epsilon_{\theta}$, with $\epsilon_{\theta} = \epsilon_{\mathrm{abs}} + \epsilon_{\mathrm{rel}}|\theta^{(k)}|$ where $\epsilon_{\mathrm{abs}}$ and $\epsilon_{\mathrm{rel}}$ are the absolute and relative tolerances set. If both criteria have been met, the algorithm stops (with a safeguard of at maximum 100 iterations). The implementation uses the \texttt{parallel} package to parallelize the E-Step, in which it automatically allocates the computations to a designated number of cores to be processed simultaneously. It's worth noting that this is done only in Linux machines, and does not work natively in Windows.
+The EMS algorithm has a compound stopping criterion, wich evaluates a relative plus absolute change in both $\hat{\mu}^{(k)}(x,y)$ and $\hat{\theta}^{(k)}$ that preserves the difference in scale that the parameters may have, verifying if $|\hat{\mu}^{(k+1)}(x,y) - \hat{\mu}^{(k)}(x,y)| < \epsilon_{\mu}$ and $|\hat{\theta}^{(k+1)} - \hat{\theta}^{(k)}| < \epsilon_{\theta}$, with $\epsilon_{\theta} = \epsilon_{\mathrm{abs}} + \epsilon_{\mathrm{rel}}|\theta^{(k)}|$ where $\epsilon_{\mathrm{abs}}$ and $\epsilon_{\mathrm{rel}}$ are the absolute and relative tolerances set. If both criteria have been met, the algorithm stops (with a safeguard of at maximum 100 iterations). The implementation uses the \texttt{parallel} package to parallelize the E-step, in which it automatically allocates the computations to a designated number of cores to be processed simultaneously. It's worth noting that this is done only in Linux machines, and does not work natively in Windows.
 
 % \begin{algorithm}[H]
 % % \SetAlgoLined
@@ -471,9 +471,10 @@ The estimated compensator for the process is given by
 \end{theorem}
 
 This theorem holds for spatio-temporal point processes, and can be used to verify if $\hat{c}$ and $\hat{p}$ have been well estimated. Let $\tau_{j} = \hat{\Lambda}(t_{j})$ be the transformed times of the catalog, then
-\begin{equation*}
-U_{j} = 1 - \exp\left\{-(\tau_{j} - \tau_{j - 1})\right\},
-\end{equation*}
+\begin{equation}
+  \label{eq-transf-time-unif}
+  U_{j} = 1 - \exp\left\{-(\tau_{j} - \tau_{j - 1})\right\},
+\end{equation}
 
 \noindent are independent and identically distributed random variables, with $U_{j} \sim U(0,1)$. With this, we can use classical methods to verify goodness of fit, such as the Kolmogorov-Smirnov test and graphical validation methods (such as if the graphic of $N(\tau)$ versus $\tau$ is near the identity line, or if the QQ-plot of $U_{j}$ is well behaved). For the evaluation in intervals, we can consider the temporal Pearson residuals. Let $I_{b} = [t_{b}^{-}, t_{b}^{+}], \, t_{b}^{-} < t_{b}^{+}$ be a temporal interval, with the observed number of events in $I_{b}$ to be $O_{b} = N(I_{b})$ (the counting of events in which $t_{j} \in I_{b}$), and the expected number of events in $I_{b}$ to be $E_{b} = \hat{\Lambda}(t_{b}^{+}) - \hat{\Lambda}(t_{b}^{-})$. Then, the temporal Pearson residuals for the interval $I_{b}$ are given by
 \begin{equation}
@@ -561,7 +562,7 @@ Consider $B$ different fits, the metrics used for evaluating $\hat{\theta}$ are 
   \end{split}
 \end{equation}
 
-\noindent and the metrics used to evaluate $\hat{\mu}(x,y)$ are the L1 difference and the Brier Score, defined as
+\noindent and the metrics used to evaluate $\hat{\mu}(x,y)$ are the L1 difference (\citeonline{devroye_1985}) and the Brier Score, defined as
 
 \begin{equation}
   \label{eq-metrics-mu}
@@ -571,21 +572,420 @@ Consider $B$ different fits, the metrics used for evaluating $\hat{\theta}$ are 
   \end{split}
 \end{equation}
 
+The bias and RMSE measure how far the estimates are from the true value and how much uncertainty are around them, and the optimal values are close to 0. The coverage shows how many Wald intervals constructed using the standard errors given by the Hessian matrix cover the real value for $\theta$. The $L_{1}$ measures how much of the background rate was allocated to the wrong location, and being divided by the value of $\mu_{\mathrm{tot}}$ give the fraction of the total rate who is incorrectly distributed in space. For example, if $L_{1} = 0.1$, 10\% of the background density is in the wrong location, with 0 being a perfect match and the desired value. The Brier Score is a preferred metric in cases where the classification is probabilistic, as it does not require the event to be classified using a rule (for example, classify $j$ as a background event if $\rho_{j} > 0.5$ and triggered otherwise).
+
 \section{Sensitivity to Initial Guess of $\theta^{(0)}$ and $\mu^{(0)}(x,y)$}
 \label{sec-sensiv-theta-0}
 
+\subsection{Simulation Methodology}
+\label{subsec-method-sim-sens}
+
 For the sensitivity study, we ought to check three different scenarios and their impact on the final estimates of $\hat{\theta}$ and $\hat{\mu}(x,y)$:
 \begin{itemize}
-\item What's the impact of changing one of the parameters from the true value, while the others remain at the true?
-\item What's the impact when all the parameters are changed simultaneously?
-\item What's the impact of changing the initial guess for the background rate?
+\item One of the parameters is changed from the true value, while the others remain at the true;
+\item All the parameters are changed simultaneously;
+\item The initial guess for the background rate is another function instead of $\frac{n}{T|S|}$.
 \end{itemize}
 
-\chapter{Case Studies}
+One catalog was simulated, using the previously mentioned $\theta$ and $\mu(x,y)$, considering $T = 3650$ day (10 years, with 1,954 events), and it was used to fit all the scenarios. The simulated points can be seen in \autoref{fig-sim-cat}, where the \texttt{ETAS::plot.catalog()} function was used to generate it.
+
+\begin{figure}[htb]
+	\caption{\label{fig-sim-cat}Simulated catalog.}
+	\includegraphics[scale=1]{Images/catalog_sim.pdf}
+\end{figure}
+
+In the first iteration, we consider $\theta^{(0)} = \theta$ and it will be the reference case. We will compare the remaining cases with it, and not the true value of $\theta$, because for a fixed catalog the MLE of the sample differs from the true value by sampling error, and comparing these estimates with the true mixes this error with numerical sensitivity. Nonetheless, the objective of this simulation study is to verify if the final estimate is dependant of the initial guess, wether it is correct or not.
+
+For the case where only one parameter is changed at a time (we call it the \textbf{OAT} case), 10 multipliers ranging from 0.25 to 2 are applied to a single parameter while the others remain in the true value, totalling 70 different starting values. For the $p$ and $q$ parameters that need to be greater than 1, the multiplication follows this floor for ensure that the search space is valid.
+
+For the case where all the parameters are changed we adopt a multifactor Latin Hypercube Sampling method (the \textbf{LHS} case) as proposed by \citeonline{mckay_1979}, with log-uniform multipliers in the range $[0.25,4]$. This method for sampling values is optimal in the sense it minimizes the samples required to explore the parametric space. For this case, 50 different starting values were sampled.
+
+For the case where the initial guess for the rate function is changed (the \textbf{MU0} case), and the initial value for $\theta^{(0)}$ is keeped in its real value. 5 different situations are explored: 10 times the original estimate, 0.1 times the original estimate, uniform with value 1 event/day/($\mathrm{degree}\times\mathrm{degree}$), radial exponential centered in the window and radial exponential centered in the origin. These last two cases are normalized to have their integral equal $\mu_{\mathrm{tot}}$.
+
+This totalize to 126 different starting points, 1 being the reference, 70 for the \textbf{OAT}, 50 for the \textbf{LHS} and 5 for the \textbf{MU0}. Let $\hat{\theta}^{(\mathrm{ref})}$ be the estimated value of $\theta$ by the reference and $l^{(\mathrm{ref})}$ its log-likelihood, with each iteration observed log-likelihood $l^{(b)}$ and the maximum relative distance from the reference $d_{\mathrm{ref}}^{(b)} = \max_{i}\frac{|\hat{\theta}_{i}^{(b)} - \hat{\theta}_{i}^{(\mathrm{ref})}|}{\hat{\theta}_{i}^{(\mathrm{ref})}}, \, i \in (A, \alpha, c, p, D, q, \gamma)$, we can see how each starting point performed compared with the reference. If $|l^{(\mathrm{ref})} - l^{(b)}| \le 2$ and $d_{\mathrm{ref}}^{(b)} \le 0.1$, we can say that the $b$-th starting point reached the same optimal estimate as the reference, if $|l^{(\mathrm{ref})} - l^{(b)}| > 2$ the likelihood must have local maxima that are difficult to distinguish, and if $|l^{(\mathrm{ref})} - l^{(b)}| \le 2$ but $d_{\mathrm{ref}} > 0.1$ the likelihood must be very flat, and the parameters can be poorly identifiable. The cutoff value of 2 correspond to the approximate limiar for the likelihood ratio test with one degree of freedom.
+
+\subsection{Simulation Results}
+\label{subsec-result-sim-sens}
+
+For the reference value, the model estimated $\hat{\theta}^{\mathrm{ref}} = (A = 0.435, \alpha = 1.468, c = 0.354, p = 1.685, D = 0.168, q = 2.496, \gamma = 0.784)$, taking 18 iterations and 2.87 minutes for the EMS algorithm to converge, without using parallelization. For comparative purpose, the \texttt{ETAS::etas()} function took 8 iterations and 14.08 minutes to converge, using the same starting point, with very close final estimated $\hat{\theta}$.
+
+All the following points were classified with the same optimal estimate as the reference, using the classification previously defined ($|l^{(\mathrm{ref})} - l^{(b)}| \le 2$ and $d_{\mathrm{ref}}^{(b)} \le 0.1$). The summary of the results are presented in \autoref{tab-range-theta-hat}.
+
+\begin{table}[htb]
+\IBGEtab{%
+  \caption{Summary of $\hat{\theta}^{(b)}$.}%
+  \label{tab-range-theta-hat}
+}{%
+\begin{tabular}{lccccccccc}
+  \toprule
+   & $A$ & $\alpha$  & $c$  & $p$ & $D$ & $q$ & $\gamma$ & time (min) & log-likelihood \\
+  \hline
+  Ref & 0.435 & 1.467 & 0.354 & 1.685 & 0.168 & 2.496 & 0.784 & 2.87 & -7340.278 \\
+  Min & 0.434 & 1.466 & 0.352 & 1.682 & 0.167 & 2.487 & 0.778 & 1.92 & -7340.284 \\
+  Median & 0.435 & 1.468 & 0.354 & 1.685 & 0.168 & 2.497 & 0.784 & 3.19 & -7340.279 \\
+  Max & 0.435 & 1.469 & 0.355 & 1.686 & 0.168 & 2.500 & 0.787 & 5.47 & -7340.275 \\
+  \bottomrule
+\end{tabular}
+}{%
+  }
+\end{table}
+
+We can see that all of the final values are very close to the reference, indicating that the proposed method is not sensitive neither to the starting value of $\theta^{(0)}$ nor the starting background rate $\mu^{(0)}(x,y)$. The needed times to convergence are also very satisfactory, with a maximum of 5.47 minutes needed to fit the model.
+
+Another verification is how type of perturbation (\textbf{OAT}, \textbf{LHS} and \textbf{MU0}) performed compared to each other, to see if any of them have more impact in the final estimation. The distribution of the maximum distance in $\hat{\theta}^{(b)}$ to $\hat{\theta}^{(\mathrm{ref})}$ by type and the difference in the log-likelihoods are presented in \autoref{fig-dist-sens}. It appears that the values of \textbf{OAT} have lower differences than the other types of perturbations, but this result is expected, as only one of the parameters have to travel to the final estimated value, while the others are already near it.
+
+\begin{center}
+\begin{figure}[htb]
+	\caption{\label{fig-dist-sens}Distribution of the maximum distances to reference by type of starting point.}
+	\includegraphics[scale=0.75]{Images/dist_sens.pdf}
+\end{figure}
+\end{center}
+
+To see how the perturbations influence the esimated background rate we evaluate the $L_{1}$ and Brier Score for each iteration. The reference got $L_{1} = 0.523$, indicating that 52.3\% of the mass of the background rate function is wrongly allocated, but a $\mathrm{Brier} = 0.080$, indicating that the background and triggered events had probabilities well estimated. For all the starting points, the difference for the $L_{1}$ and $\mathrm{Brier}$ were at most 0.01\% away from the reference, showing that all of them estimated the same background rate and declustering probabilities, with differences due to numerical tolerance. One example of estimated background by type of perturbation is shown in \autoref{fig-comp-back}, and we can see there is no visual difference from the functions estimated using \textbf{LHS}, \textbf{MU0} and the reference, and the final $\hat{\mu}(x,y)$ captures the general shape of the real $\mu(x,y)$, with a region of higher intensity in the northwest of the map, and another one in the southeast.
+
+\begin{figure}[htb]
+  \begin{center}
+    \caption{\label{fig-comp-back}Estimated background function of different starting points.}
+	\includegraphics[scale=0.8]{Images/comp_background.pdf}
+  \end{center}
+\end{figure}
+
+\section{Increasing Catalog Size Behavior}
+\label{sec-inc-size-beh}
+
+\subsection{Simulation Methodology}
+\label{subsec-method-sim-cons}
+
+Knowing that the proposed method is not sensitive to the starting value, now we want to see how the estimation of $\theta$ and $\mu(x,y)$ behave as the catalog size increases. For it, we simulate $B = 100$ catalogs with the fixed value of $\theta$ and the background rate defined by Equation \eqref{eq-mu-simulado}, for each of a target number of events: 500, 1,000, 2,000, 4,000 and 8,000 events, and adjust the $T$ value such the expected number of events is approximately the target (approximately 1,200, 2,350, 4,700, 9,400 and 18,800 days, respectively).
+
+The parameter $D$ is the one who control most of the spatial dispersion of the offsprings, so in the base value of $D = 0.1$, we expect some proportion of events to trigger offspring outside the observed window (leak), so two scenarios are explored: in the first (the base), we keep $D = 0.1$ and in the second (reduced border) we reduce it to $D = 0.01$. With this, we can explore how the events leaking outside the border interfere in the correct estimation of the values of $\hat{\theta}$ and $\hat{\mu}(x,y)$.
+
+The two main aspects to be explored are the estimation bias of the proposed method, and the estimated standard errors. For the standard errors, we extract the Hessian matrix of the last iteration of the M-step, take its inverse, extract the diagonal and take the square root to get $\widehat{SE}_{H}$. But, as discussed in \autoref{sec-uncertainty}, this method underestimate the real variance of the estimator coming from an EM-type algorithm, so we apply the Louis Method (Equation \eqref{eq-var-latent}) to get more accurate standard errors $\widehat{SE}_{L}$. We compare them in both the base and the reduced border cases.
+
+Let $\mathrm{SD}_{l} = \sqrt{\frac{1}{B-1}\sum_{b = 1}^{B}\left(\hat{\theta}_{l}^{(b)}-\bar{\hat{\theta}}_{l}\right)^{2}}$, with $\bar{\hat\theta}_{l} = \frac{1}{B}\sum_{b}\hat{\theta}_{l}^{(b)}$ be the estimated Monte Carlo standard deviation of $\hat{\theta}_{l}$, we expect that in the linear regression given by
+\begin{equation}
+  \label{eq-lin-reg-sd}
+  \log(\mathrm{SD}_{l}) = \alpha_{l} + \beta_{l}\log(n) + \epsilon_{l},
+\end{equation}
+
+\noindent the value $\beta_{l} \approx -0.5$, indicating that the standard deviation decay in a rate of $n^{-\frac{1}{2}}$.
+
+\subsection{Simulation Results}
+\label{subsec-result-sim-cons}
+
+The time needed to fit the models grows with the catalog size, and the reduced border scenario adds to the time needed. The mean times (in minutes) to fit each simulated catalog were $(0.267, 0.634, 1.828, 6.829, 28.7)$ for the base scenario, and $(0.473, 1.359, 3.995, 14.435, 58.259)$ for the reduced border, essentially doubling the time needed. With the simulations completed, we can see how much of the events leaked, in average, for each scenario. Because the approximation $G(t) = F(s) = 1$ is used, the estimated productivity tends to $A(1 - \mathrm{leak})$, so the relative bias for the parameter $A$ is in the order of $-\mathrm{leak}$ and does not decay with a growing catalog. The value of $\mathrm{leak}$ is presented in \autoref{tab-mean-leak}, and we can see that for the base scenario, approximately 5\% of the events leak outside of $W$, and is reduced to approximately 1\% for the reduced border.
+
+\begin{table}[htb]
+\IBGEtab{%
+  \caption{Proportion of leaked events by catalog size.}%
+  \label{tab-mean-leak}
+}{%
+\begin{tabular}{lccccc}
+  & \multicolumn{5}{c}{Target catalog size} \\
+  \midrule
+  Scenario & 500 & 1,000  & 2,000  & 4,000 & 8,000 \\
+  \hline
+  Base & 0.0548 & 0.0521 & 0.0517 & 0.0509 & 0.0508 \\
+  Reduced Border & 0.0153 & 0.0138 & 0.0133 & 0.0139 & 0.0134 \\
+  \bottomrule
+\end{tabular}
+}{%
+  }
+\end{table}
+
+\subsubsection{Relative Bias}
+\label{subsubsec-rel-bias}
+
+The relative bias show how much the estimated value deviates from the true value, in relation to the true value, making this metric suitable to compare the results among the parameters, as it does not get influenced by the parameter scale. The results for each parameter in the base scenario are presented in \autoref{tab-rel-bias-base} and in the reduced border in \autoref{tab-rel-bias-red}. We can see that the values for the relative bias are decreasing as the catalog size increases, in both scenarios, but that the values in the reduced border are significantly smaller, indicating a better capacity to recover the true parameters when the border effect is mitigated.
+
+\begin{table}[htb]
+\IBGEtab{%
+  \caption{Relative bias for each paramenter in the base scenario.}%
+  \label{tab-rel-bias-base}
+}{%
+  \begin{tabular}{lccccccc}
+    \multicolumn{1}{l}{} & \multicolumn{7}{c}{Parameters}                                                                   \\
+    \midrule
+    \textbf{Catalog size}     & \textbf{A} & $\mathbf{\alpha}$ & \textbf{c} & \textbf{p} & \textbf{D} & \textbf{q} & $\mathbf{\gamma}$ \\
+    \hline
+    500            & -0.161     & 0.006          & 0.742      & 0.203      & 0.754      & 0.339      & 0.010                \\
+    1000           & -0.133     & -0.023         & 0.559      & 0.161      & 0.556      & 0.270      & -0.019               \\
+    2000           & -0.122     & -0.031         & 0.472      & 0.135      & 0.575      & 0.267      & -0.035               \\
+    4000           & -0.109     & -0.020         & 0.374      & 0.106      & 0.576      & 0.263      & -0.067               \\
+    8000           & -0.103     & -0.020         & 0.308      & 0.087      & 0.569      & 0.258      & -0.067               \\
+    \bottomrule
+  \end{tabular}
+}{%
+  }
+\end{table}
+
+\begin{table}[htb]
+\IBGEtab{%
+  \caption{Relative bias for each paramenter in the reduced border scenario.}%
+  \label{tab-rel-bias-red}
+}{%
+  \begin{tabular}{lccccccc}
+    \multicolumn{1}{l}{} & \multicolumn{7}{c}{Parameters}                                                                   \\
+    \midrule
+    \textbf{Catalog size}     & \textbf{A} & $\mathbf{\alpha}$ & \textbf{c} & \textbf{p} & \textbf{D} & \textbf{q} & $\mathbf{\gamma}$ \\
+    \hline
+    500              & -0.083     & -0.002         & 0.549      & 0.145      & 0.231      & 0.098      & 0.001          \\
+    1000             & -0.060     & -0.013         & 0.423      & 0.110      & 0.153      & 0.070      & 0.003          \\
+    2000             & -0.065     & 0.008          & 0.356      & 0.094      & 0.119      & 0.055      & 0.005          \\
+    4000             & -0.045     & -0.009         & 0.310      & 0.077      & 0.126      & 0.056      & 0.006          \\
+    8000             & -0.042     & -0.004         & 0.249      & 0.061      & 0.112      & 0.052      & 0.009          \\
+    \bottomrule
+  \end{tabular}
+}{%
+  }
+\end{table}
+
+In reality, we cannot know if the parameter $D$ is small or big, in order to reduce the border effect, so one strategy reduce its influence is to increase the observed window $W$ by a spatial buffer, in order to accommodate the offspring generated by the events in the target region. The leak effect is noticeable, as the bias for $A$ appears to plateau at -0.1 in the base scenario and at -0.05 in the reduced border scenario, indicating a better fit for the data, in regard to the productivity. Another aspect to explore is the uncertainty around the bootstrap estimators, using the $\mathrm{SD}_{l}$. Its values for the base and reduced border scenarios are presented in \autoref{tab-sd-base} and \autoref{tab-sd-red}.
+
+\begin{table}[htb]
+\IBGEtab{%
+  \caption{Standard deviation of $\hat{\theta}^{(b)}$ for the base scenario.}%
+  \label{tab-sd-base}
+}{%
+  \begin{tabular}{lccccccc}
+    \multicolumn{1}{l}{} & \multicolumn{7}{c}{Parameters}                                                                   \\
+    \midrule
+    \textbf{Catalog size}     & \textbf{A} & $\mathbf{\alpha}$ & \textbf{c} & \textbf{p} & \textbf{D} & \textbf{q} & $\mathbf{\gamma}$ \\
+    \hline
+    500              & 0.049      & 0.294          & 0.116      & 0.098      & 0.155      & 0.884      & 0.419          \\
+    1000             & 0.030      & 0.181          & 0.075      & 0.071      & 0.031      & 0.175      & 0.320          \\
+    2000             & 0.020      & 0.122          & 0.041      & 0.039      & 0.021      & 0.133      & 0.198          \\
+    4000             & 0.016      & 0.078          & 0.030      & 0.027      & 0.015      & 0.087      & 0.125          \\
+    8000             & 0.012      & 0.068          & 0.018      & 0.020      & 0.013      & 0.074      & 0.104          \\
+    \bottomrule
+  \end{tabular}
+}{%
+  }
+\end{table}
+
+\begin{table}[htb]
+\IBGEtab{%
+  \caption{Standard deviation of $\hat{\theta}^{(b)}$ for the reduced border scenario.}%
+  \label{tab-sd-red}
+}{%
+  \begin{tabular}{lccccccc}
+    \multicolumn{1}{l}{} & \multicolumn{7}{c}{Parameters}                                                                   \\
+    \midrule
+    \textbf{Catalog size}     & \textbf{A} & $\mathbf{\alpha}$ & \textbf{c} & \textbf{p} & \textbf{D} & \textbf{q} & $\mathbf{\gamma}$ \\
+    \hline
+    500              & 0.043      & 0.228          & 0.082      & 0.077      & 0.004      & 0.243      & 0.449          \\
+    1000             & 0.035      & 0.166          & 0.052      & 0.040      & 0.002      & 0.114      & 0.283          \\
+    2000             & 0.023      & 0.122          & 0.033      & 0.030      & 0.002      & 0.089      & 0.193          \\
+    4000             & 0.015      & 0.076          & 0.022      & 0.020      & 0.001      & 0.059      & 0.131          \\
+    8000             & 0.011      & 0.053          & 0.017      & 0.015      & 0.001      & 0.046      & 0.082          \\
+    \bottomrule
+  \end{tabular}
+}{%
+  }
+\end{table}
+
+Again, their values appear to get lower as the sample size increases, indicating less uncertainty around the estimation as the catalog size get bigger. The comparison between the base and reduced border scenarios indicate that the second one have lower standard deviations for all the parameters. This can be seen in the comparison between the relative bias values and the 95\% Monte Carlo confidence intervals for each scenario, presented in \autoref{fig-comp-rel-bias}. In it, we can see that for all parameters the reduced border line is closer to 0, with narrower confidence intervals.
+
+\begin{center}
+\begin{figure}[htb]
+	\caption{\label{fig-comp-rel-bias}Relative bias and Monte Carlo 95\% intervals by parameter and scenario.}
+	\includegraphics[scale=0.75]{Images/comp_rel_bias.pdf}
+\end{figure}
+\end{center}
+
+Another way to see if the proposed method has consistently decreasing estimation error is by analysing the relation in Equation \eqref{eq-lin-reg-sd}, and see if the $\hat{\beta}_{l} \approx -0.5$, indicating a decay in the standard deviation of the estimator in the order of $n^{-\frac{1}{2}}$. The values for the inclination for each scenario is presented in \autoref{tab-beta-sd}, and we can see that for the base scenario almost all of the parameters have inclinations close to -0.5, except for $D$ and $q$, which have them close to -0.8, being closer to the nominal value in the reduced border scenario.
+
+\begin{table}[htb]
+\IBGEtab{%
+  \caption{Estimated $\beta_{l}$ of $\log(\mathrm{SD}_{l}) = \alpha_{l} + \beta_{l}\log(n) + \epsilon_{l}$ for each parameter.}%
+  \label{tab-beta-sd}
+}{%
+  \begin{tabular}{lccccccc}
+    \multicolumn{1}{l}{} & \multicolumn{7}{c}{Parameters}                                                                   \\
+    \midrule
+    \textbf{Scenario}     & \textbf{A} & $\mathbf{\alpha}$ & \textbf{c} & \textbf{p} & \textbf{D} & \textbf{q} & $\mathbf{\gamma}$ \\
+    \hline
+    Base             & -0.495               & -0.532               & -0.652               & -0.811               & -0.526               & -0.581               & -0.801               \\
+    Reduced Border  & -0.494               & -0.526               & -0.569               & -0.579               & -0.592               & -0.571               & -0.569               \\
+    \bottomrule
+  \end{tabular}
+}{%
+  }
+\end{table}
+
+\subsubsection{Uncertainty Calibration}
+\label{subsubsec-rel-bias}
+
+In \autoref{sec-uncertainty} we discuss how the Hessian matrix of the M-step underestimates the real variability around $\hat{\theta}$, and how the Louis correction given by Equation \eqref{eq-inf-obser} gives more accurate standard errors. To see if this holds for the proposed method, we calculate the estimated standard errors using the Hessian $\widehat{SE}_{H}$ and compare them with the ones using Louis observed information $\widehat{SE}_{L}$, and see which one is more calibrated, in comparison with the empirical standard deviation given by $\mathrm{SD}_{l}$ for each parameter. This is done using the ratio
+\begin{equation}
+  \label{eq-sd-ratio}
+  \text{R}_{l} = \frac{\overline{\widehat{SE}}_l}{\mathrm{SD}_l}
+\end{equation}
+
+\noindent where $\overline{\widehat{SE}}_{l}$ is the mean value of the $B$ estimated standard errors $\widehat{SE}_{l}$. With this relation, if the values are near 1 there is indication that the estimated uncertainty reflects the empirical variability for the parameter $l$, while values below 1 show underestimation of the error. The results are presented in \autoref{fig-se-sd-ratio}. We can see that for all the parameters in the base scenario the ratio given by the estimates using the Hessian are below 1 in all the sample sizes, while the ratio for the Louis correction ones are closer to the nominal value, and similar results occur in the reduced border scenario.
+
+\begin{center}
+\begin{figure}[htb]
+	\caption{\label{fig-se-sd-ratio}Ratio between $\overline{\widehat{SE}}_{l}$ and $\mathrm{SD}_{l}$, by estimation method, parameter and scenario.}
+	\includegraphics[scale=0.33]{Images/se_sd_ratio.pdf}
+\end{figure}
+\end{center}
+
+In addition to that, we can explore how many confidence intervals cover the true parameter, using the estimated standard error by each method. As seen in \autoref{subsubsec-rel-bias}, the estimated values are biased for some parameters, so we expect to have low coverage for those parameters. The results are presented in \autoref{fig-cob-wald}, and we can see that the reduced border scenario the coverages are higher than the base scenario for all the parameters, and the intervals constructed using Louis correction are always higher than the ones constructed using the M-step Hessian.
+
+\begin{center}
+\begin{figure}[htb]
+	\caption{\label{fig-cob-wald}Coverage of the 95\% Wald Interval constructed using each method, by parameter and scenario.}
+	\includegraphics[scale=0.33]{Images/cob_hess.pdf}
+\end{figure}
+\end{center}
+
+\subsubsection{Background and Latent Probabilities Recovery}
+\label{subsubsec-back-estim}
+
+Lastly, we want to evaluate how the proposed methodology recover the probabilities of being a background/triggered event and the real background rate function $\mu(x,y)$, and if the increase in the catalog size improve these estimations. For this, we will use the $L_{1}$ and the $\mathrm{Brier}$ metrics, defined in Equations \eqref{eq-metrics-mu}. For the $L_{1}$, that measures how much of the background mass was wrongly attributed in the region, the results are presented in \autoref{tab-L1-score}, and we can see that the values are decreasing as the catalog size increases, and the values in the reduced border scenario are always below the ones in the base case.
+
+\begin{table}[htb]
+  \IBGEtab{%
+    \caption{$L_{1}$ score for each catalog size.}%
+    \label{tab-L1-score}
+  }{%
+    \begin{tabular}{lccccc}
+      \multicolumn{1}{l}{} & \multicolumn{5}{c}{Catalog Size}                                                                   \\
+      \midrule
+      \textbf{Scenario} & \textbf{500}         & \textbf{1000}        & \textbf{2000}        & \textbf{4000}        & \textbf{8000}        \\
+      \hline
+      Base             & 0.360                & 0.339                & 0.313                & 0.282                & 0.265                \\
+      Reduced Border  & 0.347                & 0.318                & 0.299                & 0.280                & 0.256                \\
+      \bottomrule
+    \end{tabular}
+  }{%
+  }
+\end{table}
+
+The results for the $\mathrm{Brier}$ score are presented in \autoref{tab-brier-score}, and it measures how the estimated probabilities by the E-step of being a background event diverge from the true values. We can see that the values are stable for both scenarios, being around 0.09 for the base and 0.045, showing that this scenario estimate the probabilities $\rho_{j}$ better than the base case, independently of the sample size.
+
+\begin{table}[htb]
+  \IBGEtab{%
+    \caption{$\mathrm{Brier}$ score for each catalog size.}%
+    \label{tab-brier-score}
+  }{%
+    \begin{tabular}{lccccc}
+      \multicolumn{1}{l}{} & \multicolumn{5}{c}{Catalog Size}                                                                   \\
+      \midrule
+      \textbf{Scenario} & \textbf{500}         & \textbf{1000}        & \textbf{2000}        & \textbf{4000}        & \textbf{8000}        \\
+      \hline
+      Base             & 0.086                & 0.090                & 0.092                & 0.090                & 0.090                \\
+      Reduced Border  & 0.044                & 0.045                & 0.048                & 0.048                & 0.049                \\
+      \bottomrule
+    \end{tabular}
+  }{%
+  }
+\end{table}
+
+\section{Synthesis of the Simulation Studies}
+\label{sec-synt-sim}
+
+Verifying all the results, we can see that the proposed method can recover most of the values of $\theta$ and the general shape/structure of $\mu(x,y)$, with increasing quality as the catalog size grows. In \autoref{sec-sensiv-theta-0} we explored how the initial guesses for $\theta^{(0)}$ and $\mu^{(0)}(x,y)$ does not impact the final estimates of
+
+\chapter{Real World Application}
 \label{chap-case-studies}
 
-\section{Iran Catalog}
-\label{sec-iran-cat}
+Now that the proposed methodology has been tested and had its characteristics studied in \autoref{chap-simulation-studies}, we use it to model a real catalog, and explore the residuals to see if the fit can capture the real world structure behind a region's seismicity.
 
 \section{Peru Catalog}
 \label{sec-peru-cat}
+
+The Peru was chosen because it is the most seismically active country in South America, and it contains some of the challanges the proposed method was supposed to mitigate:
+
+\begin{itemize}
+\item The catalog size is large (around 21 thousand events) and the existing implementations of the ETAS model either don't execute or can take days to converge. In \citeonline{choiruddin_2026}, the authors compare the \texttt{ETAS} and \texttt{etasFLP} packages in a 3,401 event catalog in Sumatra, and the needed computing times are 312 and 96 minutes. On the simulation study, for the catalogs with approximately 3,500 events, the mean time needed to complete the proposed method was 6.8 minutes, with at most 9.6 minutes occurring (without parallelization);
+\item There is a lack of previous studies in the peruvian region that use the spatio-temporal ETAS model. Because of this, there is no data that can be used to make an educated guess for the initial values of $\theta^{(0)}$, so methods who are not sensible to this initial guess are needed;
+\item The Nazca plate and its subduction in the South American plate cause some of the largest seismological activity in the world, so the background function rate must be estimated continuously to capture these geological faults, and their impact in the generation of the background events.
+\end{itemize}
+
+The catalog was extracted from the Geophysical Institute of Peru (IGP, available in \url{https://ultimosismo.igp.gob.pe/repositorio/datos-sismicos}), using the instrumental data filter. It contains all the recorded events from 01/01/1960 to 01/16/2026 (approximately 66 years, or $T = 24,109.66$ days) that occurred in the spatial window with longitudes in the range [-88.096; -66.591] and latitudes [-20.345; 0.718], the default values proposed by the Institute.
+
+All the events with magnitudes bigger than 1 were downloaded in the .xlsx file, but only the ones above the cutoff magnitude of 4.5 were maintained, but we must consider that the magnitudes are discretized in bins of size $\Delta m = 0.1$. Using the correction presented in Equation \eqref{eq-b-hat}, we have that $\hat{b} = 1.172803$, so $\hat{\beta} = \hat{b}\log(10) = 2.7$, indicating that the distribution of the magnitudes follow an Exponential distribution, with rate $\hat{\beta}$. The catalog contains each earthquake's latitude, longitude, date, time, depth and magnitude, and is presented in \autoref{fig-cat-peru}.
+
+\begin{figure}[htb]
+	\caption{\label{fig-cat-peru}Peru earthquakes catalog from 1960 - 2026.}
+	\includegraphics[scale=0.75]{Images/peru_catalog.pdf}
+\end{figure}
+
+Our objective is to recover the parameter vector $\theta$ and the background rate function $\mu(x,y)$, in order to understand the seismological characteristics of the peruvian region. For the fitting of the \textbf{ETAS} model, we considered the initial guess around $\theta^{(0)} = (A = 0.5, \alpha = 1, c = 1, p = 1.15, D = 0.01, q = 1.5, \gamma = 1)$, the usual uniform starting background rate $\mu^{(0)}(x,y) = \frac{n}{T|S|}$. The KDE hyperparameters were $n_{p} = 20$ and $d_{\mathrm{min}} = 0.02$, and for the lower limit for the L-BFGS-B box constraints we considered $10^{-6}$ for all the parameters except for $p$ and $q$, who must be bigger than $1.001$, since we cannot put 0 otherwise the densities would not be valid. The stopping criterion for the EM was reaching the hybrid tolerances defined in \autoref{sec-comput-impl} or taking 100 iterations (as a safeguard to lack of convergence).
+
+\section{Fitting Results}
+\label{sec-fit-results}
+
+The model converged after 29 iterations, taking 10.82 hours to complete the estimation. The estimated values for each parameter $\hat{\theta}$, its estimated standard errors using the Hessian ($\widehat{\mathrm{SE}}_{H}$) and using Louis correction ($\widehat{\mathrm{SE}}_{L}$) are presented in \autoref{tab-theta-hat-peru}. The confidence intervals are constructed using the Louis standard errors.
+
+\begin{table}[htb]
+  \IBGEtab{%
+    \caption{$\hat{\theta}$ for the Peru earthquake catalog.}%
+    \label{tab-theta-hat-peru}
+  }{%
+    \begin{tabular}{lccccc}
+      \midrule
+\textbf{Parameter} & $\hat{\theta}$ & $\widehat{\mathrm{SE}}_{H}$ & $\widehat{\mathrm{SE}}_{L}$ & $\mathrm{CI}_{I}$ & $\mathrm{CI}_{U}$ \\
+$A$                  & 0.4834              & 0.0059                        & 0.0099             & 0.4640           & 0.5028           \\
+$\alpha$              & 0.4996              & 0.0200                        & 0.0395             & 0.4222           & 0.5770           \\
+$c$                  & 2.2058              & 0.0831                        & 0.1491             & 1.9136           & 2.4980           \\
+$p$                  & 1.4652              & 0.0070                        & 0.0110             & 1.4438           & 1.4867           \\
+$D$                  & 0.1111              & 0.0041                        & 0.0085             & 0.0944           & 0.1278           \\
+$q$                  & 1.9436              & 0.0176                        & 0.0321             & 1.8806           & 2.0065           \\
+$\gamma$              & $10^{-6}$              & 0.0321                        & 0.0636             & -0.1247          &        0.1247 \\
+
+      \bottomrule
+    \end{tabular}
+  }{%
+  }
+\end{table}
+
+The estimated value for $\gamma$ was the bounded limit for the L-BFGS-B algorithm, showing that the spatial variability of the offspring does not grows as the magnitude of its parent increases. For the remaining parameters we have the following interpretations:
+\begin{itemize}
+\item $A$: The expected productivity (number of offspring) for an event of magnitude $m_{0} = 4.5$ is 0.48;
+\item $\alpha$: The productivity of an event grows 0.499 by unit of magnitude that goes above $m_{0}$;
+\item $c$: This is the short-time dislocation of the Omori-Utsu kernel $g(t)$, approximately 2.20 days;
+\item $p$: The temporal rate of decay of the offsprings is in the order of 1.45;
+\item $D$: The spatial scale of the kernel $f(s)$ is of 0.111 degrees squared;
+\item $q$: The rate of decay from the spatial kernel is 1.943.
+\end{itemize}
+
+Other values were derived from these results, such as $\hat{e}_{\mathrm{off}} = 0.593$ (which is close to $1 - \frac{\sum_{j}\rho_{j}}{n} = 0.578$, the fraction of events that the declustering attributed to the background) and the estimated productivity $\hat{\kappa}(m)$ (expected number of offspring) for different values of magnitude, so we can have some idea of how many events will be triggered by an event of each magnitude: $\hat{\kappa}(5) = 0.62$, $\hat{\kappa}(6) = 1.02$, $\hat{\kappa}(7) = 1.685$ and $\hat{\kappa}(8) = 2.777$. This relation can be seen in the right plot of \autoref{fig-kernel}, while the left one show the decay in the Omori-Utsu kernel $g(t)$ as the time from the event increases, showing the temporal duration of the sequence of offspring generated by one event. As $\hat{\gamma} = 0$, the median radius of influence for some event (given by $r_{50}(m) = \sqrt{D\exp(\gamma(m - m_{0}))(2^{\frac{1}{q - 1}} - 1)}$, showing the radius of the ball where 50\% of the events triggered by the event will occur) will be the same regardless of the event magnitude, with estimated value $\hat{r}_{50} = 38.53$ kilometers.
+
+\begin{figure}[htb]
+  \caption{\label{fig-kernel}Estimated temporal decay of $g(t)$ and expected productivity for different magnitudes.}
+	\includegraphics[scale=0.75]{Images/kernels.pdf}
+\end{figure}
+
+The estimated background rate (presented in a $256 \times 256$ grid along the observed window) is presented in \autoref{fig-est-back-peru}, and in it we can see that great part of the mass of intensity is located in the oceanic region where the Nazca Plate and the South-American Plate collide and in the peruvian part of the Andean Orogeny, where the tectonic movement is more common and expected to generate spontaneous earthquakes. We can see in the figure that there is almost no intensity near the border, showing that the most of the events did not leak outside the window, diminishing the border effect in the study. The events with magnitude equal or greater tha 7 are highlighted in the map with circles rith radiuses proportional to their magnitudes.
+
+\begin{figure}[htb]
+  \caption{\label{fig-est-back-peru}Estimated background rate $\hat{\mu}(x,y)$ for the peruvian region.}
+	\includegraphics[scale=0.8]{Images/background_peru.pdf}
+\end{figure}
+
+We can see if the estimated probabilities of being a background event and the estimated background rate are coinciding, using the relation that $T\int\int_{S}\hat{\mu}(x,y) \approx \sum_{j}\rho_{j}$. In the fisrt we got 8,860.77 and 8,892.93 for the second, a difference of less tha 1\%. A way to verify wich regions have more propensity to suffer from triggered events is by making a map where each pixel sum the estimated $\rho_{j}$ from the events within and divide it by the total events occurred in it, making the proportion of events that are background. This is presented in \autoref{fig-prop-back}, where we consider a grid of $64 \times 64$ pixels and only considered areas where at least 2 events happened (in order to not consider areas with only 1 event who are likely isolated cases). We see that the area between the two regions with the bigest intensities have very low proportion of background events, while the southern region of Peru concentrates most of its events as background.
+
+\begin{figure}[htb]
+  \caption{\label{fig-prop-back}Fraction of background events by pixel.}
+	\includegraphics[scale=0.8]{Images/frac_background_peru.pdf}
+\end{figure}
+
+\section{Residual Analysis}
+\label{sec-resid-peru}
+
+With the values of $\hat{\theta}$ and $\hat{\mu}(x,y)$ we can now analyse the model spatial and temporal residuals in order to evaluate the quality of the proposed method fit.
+
+\subsection{Temporal Residuals}
+\label{subsec-temp-resid-peru}
+
+For the temporal aspect of the model, we compare the event counting along time with the compensator defined in Equation \eqref{eq-est-compensator}, and if the model is well adjusted, we should see a superposition of the two values as the time since the study start increase, a subestimation if the observed is above the compensator and a overestimation if the observed is below. Another way to verify the temporal goodness of fit is by the random time change (\autoref{teo-mudanca-tempo}), in which we compared the estimated ordered transformed times $\hat{\tau}_{j}$ with the event number (in which one must be close to the another), and the values from the transformation in Equation \eqref{eq-transf-time-unif} to the quantiles from a Uniform random variable. If the transformed times are well fitted, the QQ-Plot must resemble a straight line over the identity line $x = y$, and the p-value for the Kolmogorov-Smirnov test must be above 0.05. Lastly, we see the autocorrelation of the $U_{j}$ transformed times, and use the Ljung-Box test to see if the autocorrelation is statistically significant, at a level of 5\%. The results are presented in \autoref{fig-general-temp-peru}.
+
+\begin{figure}[htb]
+  \caption{\label{fig-general-temp-peru}Compensator, transformed times, QQ-Plot and ACF plot for the temporal aspect of the Peru catalog.}
+	\includegraphics[scale=0.8]{Images/geral_resid_temp_peru.pdf}
+\end{figure}
+
+We can see that there is evidence of lack of fit in the temporal aspect by the presented plots. We can evaluate the residuals considering the ones defined in \autoref{subsec-temporal-resid}, where we calculte the expected number of events in some equally spaced intervals using the difference in the compensator at their limits, and compare it with the observed counting at each interval. We choose to divide the catalog by year, such that the number of intervals is 66 (one for each year). We then calculate the Pearson residuals by year, and see if there is any structural deviance from the

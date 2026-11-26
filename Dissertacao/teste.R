@@ -737,14 +737,277 @@ matriz_corrigida <- t(matriz_correta)[length(y_grid):1, ]
 extensao <- terra::ext(min(x_grid), max(x_grid), min(y_grid), max(y_grid))
 raster_bg <- terra::rast(matriz_corrigida, extent = extensao)
 
-# OPCÃO A: Interpolação Visual (Mais rápida)
-# O argumento smooth = TRUE força a interpolação bilinear na renderização do plot
-par(mfrow = c(2, 2))
-terra::plot(raster_bg, smooth = TRUE,
-            main = "True background rate")
-terra::plot(t(resultados_sens[[1]]$raster)[length(y_grid):1, ] %>%  terra::rast(extent = extensao),
-            smooth = T, main = "Reference background")
-terra::plot(t(resultados_sens[[2]]$raster)[length(y_grid):1, ] %>%  terra::rast(extent = extensao),
-            smooth = T, main = "Background of one LHS iteration")
-terra::plot(t(resultados_sens[[126]]$raster)[length(y_grid):1, ] %>%  terra::rast(extent = extensao),
-            smooth = T,  main = "Background of one MU0 iteration")
+# Empilhando os 4 rasters
+r2 <- t(resultados_sens[[1]]$raster)[length(y_grid):1, ] %>% terra::rast(extent = extensao)
+r3 <- t(resultados_sens[[2]]$raster)[length(y_grid):1, ] %>% terra::rast(extent = extensao)
+r4 <- t(resultados_sens[[126]]$raster)[length(y_grid):1, ] %>% terra::rast(extent = extensao)
+
+r_stack <- c(raster_bg, r2, r3, r4)
+names(r_stack) <- c("True background rate", "Reference background",
+                    "Background of one LHS iteration", "Background of one MU0 iteration")
+
+# Plotando tudo junto (o terra organiza o grid de 2x2 e a legenda)
+terra::plot(r_stack, smooth = TRUE, range = c(0, 0.012),
+            legend = F, col = hcl.colors(256, "Lajolla", rev = F))
+
+matriz_peru <- t(aj_peru$raster)[length(y_grid_peru):1, ]
+
+# 3. Criar o SpatRaster definindo a extensão espacial correta
+extensao_peru <- terra::ext(min(x_grid_peru), max(x_grid_peru), min(y_grid_peru), max(y_grid_peru))
+raster_bg_peru <- terra::rast(matriz_peru, extent = extensao_peru)
+
+terra::plot(raster_bg_peru, smooth = T, col = hcl.colors(256, "Lajolla", rev = F))
+maps::map("world", add = T)
+
+dc %>%
+    select(parametro, n_medio, sd, rmse) %>%
+    group_by(parametro) %>%
+    mutate(ref = max(sd) * (n_medio/min(n_medio))^(-0.5)) %>%
+    ungroup() %>%
+    pivot_longer(cols = !c(parametro, n_medio), names_to = "val", values_to = "valor") %>%
+    mutate(parametro = factor(parametro, levels = c("A", "alpha", "c", "p", "D", "q", "gamma")),
+           val = case_when(val == "rmse" ~ "RMSE",
+                           val == "sd" ~ "SD",
+                           .default = "Ref")) %>%
+    ggplot(aes(x = n_medio, y = valor, colour = val)) +
+    geom_line() +
+    geom_point() +
+    scale_x_continuous(transform = "log", breaks = c(500, 1000, 2000, 3650, 8000)) +
+    scale_y_continuous(transform = "log", labels = scales::label_number(accuracy = 0.01)) +
+    facet_wrap(~parametro, scales = "free_y") +
+    scale_colour_manual(values = c("darkgrey", "darkblue", "black")) +
+    scale_linetype_manual(values = c("dashed", "solid", "solid")) +
+    # theme_minimal() +
+    ggpubr::theme_pubr() +
+    labs(x = "Nº médio de eventos", y = "RMSE e SD",
+         colour = "Métrica")
+
+resumo %>%
+    mutate(ep = 1.96 * sd/sqrt(B_valido)/sqrt(verdade),
+           parametro = factor(parametro, levels = c("A", "alpha", "c", "p", "D", "q", "gamma"))) %>%
+    ggplot(aes(x = n_alvo, y = vies_rel, colour = cenario)) +
+    geom_line() +
+    geom_point() +
+    geom_errorbar(aes(ymin = vies_rel - se, ymax = vies_rel + se)) +
+    facet_wrap(~parametro, scales = "free_y") +
+    scale_x_continuous(transform = "log", breaks = c(500, 1000, 2000, 3650, 8000)) +
+    scale_colour_manual(values = c("black", "darkblue")) +
+    ggpubr::theme_pubr()
+
+cenarios <- intersect(names(CENARIOS), unique(resumo$cenario))
+n_cen <- length(cenarios)
+
+# Cores, símbolos e leve deslocamento multiplicativo no eixo x (escala log)
+# para evitar sobreposição das barras de erro
+cols <- c("black", "#1f77b4", "#d62728", "#2ca02c")[seq_len(n_cen)]
+pchs <- c(16, 17, 15, 18)[seq_len(n_cen)]
+dodge <- if (n_cen > 1) exp(seq(-0.01, 0.01, length.out = n_cen)) else 1
+
+par(mfrow = c(3, 3), mar = c(4.5, 4.5, 2.5, 1))
+
+for (par_nome in nomes_theta) {
+    d_par <- subset(resumo, parametro == par_nome & cenario %in% cenarios)
+    if (nrow(d_par) == 0) next
+    # Limites globais considerando todos os cenários do parâmetro
+    ep_all <- 1.96 * d_par$sd / sqrt(d_par$B_valido) / abs(d_par$verdade)
+    y_vals <- c(d_par$vies_rel - ep_all, d_par$vies_rel + ep_all, 0)
+    # if (par_nome == "A") y_vals <- c(y_vals, -d_par$leak_medio)
+    xlim_par <- range(d_par$n_medio, na.rm = TRUE) * range(dodge)
+    ylim_par <- range(y_vals, na.rm = TRUE)
+    # Canvas vazio
+    plot(NA, xlim = xlim_par, ylim = ylim_par, log = "x",
+         xlab = "Average number of events", ylab = "Relative bias",
+         main = par_nome)
+    abline(h = 0, lty = 2, col = "grey50")
+    # Adiciona cada cenário
+    for (i in seq_along(cenarios)) {
+        d <- subset(d_par, cenario == cenarios[i])
+        if (nrow(d) == 0) next
+        d <- d[order(d$n_medio), ]
+        x <- d$n_medio * dodge[i]
+        ep <- 1.96 * d$sd / sqrt(d$B_valido) / abs(d$verdade)
+        lines(x, d$vies_rel, type = "b", pch = pchs[i], col = cols[i])
+        arrows(x, d$vies_rel - ep, x, d$vies_rel + ep,
+               angle = 90, code = 3, length = 0.03, col = cols[i])
+        # if (par_nome == "A") {
+        #     lines(x, -d$leak_medio, col = cols[i], lty = 3, lwd = 2)
+        # }
+    }
+}
+
+plot.new()
+legend("center",
+       legend = c(paste0(c("Base", "Reduc"), " (95% CI)")),
+       col = c(cols, "grey30"),
+       lty = c(rep(1, n_cen), 3),
+       lwd = c(rep(1, n_cen), 2),
+       pch = c(pchs, NA),
+       bty = "n")
+
+par(mfrow = c(3, 3), mar = c(4.5, 4.5, 2.5, 1))
+
+for (par_nome in nomes_theta) {
+    d_par <- subset(resumo, parametro == par_nome & cenario %in% cenarios)
+    if (nrow(d_par) == 0) next
+    # Limites globais considerando todos os cenários do parâmetro
+    # if (par_nome == "A") y_vals <- c(y_vals, -d_par$leak_medio)
+    xlim_par <- range(d_par$n_medio, na.rm = TRUE) * range(dodge)
+    ylim_par <- range(d_par$sd, na.rm = TRUE)
+    # Canvas vazio
+    plot(NA, xlim = xlim_par, ylim = ylim_par, log = "xy",
+         xlab = "Average number of events", ylab = "SD",
+         main = par_nome)
+    # Adiciona cada cenário
+    for (i in seq_along(cenarios)) {
+        d <- subset(d_par, cenario == cenarios[i])
+        if (nrow(d) == 0) next
+        d <- d[order(d$n_medio), ]
+        x <- d$n_medio
+        lines(x, d$sd, type = "b", pch = pchs[i], col = cols[i])
+        lines(x, d$sd[1] * (d$n_medio / d$n_medio[1])^(-0.5), lty = 2, col = cols[i])
+        # if (par_nome == "A") {
+        #     lines(x, -d$leak_medio, col = cols[i], lty = 3, lwd = 2)
+        # }
+    }
+}
+
+plot.new()
+legend("center",
+       legend = c("Base", "Reduc", "Ref Base", "Ref Reduc"),
+       col = rep(cols, 2),
+       lty = c(rep(1, n_cen), rep(2, n_cen)),
+       lwd = rep(1, 2 * n_cen),
+       pch = c(pchs, NA, NA),
+       bty = "n")
+
+par(mfrow = c(3, 3), mar = c(4.5, 4.5, 2.5, 1))
+
+for (par_nome in nomes_theta) {
+    d_par <- subset(dc, parametro == par_nome & cenario %in% cenario)
+    if (nrow(d_par) == 0) next
+    # Limites globais considerando todos os cenários do parâmetro
+    # if (par_nome == "A") y_vals <- c(y_vals, -d_par$leak_medio)
+    xlim_par <- range(d_par$n_medio, na.rm = TRUE) * range(dodge)
+    ylim_par <- range(c(d_par$razao_se_hess, d_par$razao_se_louis, 1))
+    # Canvas vazio
+    plot(NA, xlim = xlim_par, ylim = ylim_par, log = "x",
+         xlab = "Average number of events", ylab = "SE/SD",
+         main = par_nome)
+    # Adiciona cada cenário
+    for (i in seq_along(cenarios)) {
+        d <- subset(d_par, cenario == cenarios[i])
+        if (nrow(d) == 0) next
+        lines(x, d_par$razao_se_hess, type = "b", pch = 16, col = cores_cob["hess"])
+        lines(x, d_par$razao_se_louis, type = "b", pch = 17, col = cores_cob["louis"])
+        abline(h = 1, lty = 2)
+        # if (par_nome == "A") {
+        #     lines(x, -d$leak_medio, col = cols[i], lty = 3, lwd = 2)
+        # }
+    }
+}
+
+plot.new()
+legend("center",
+       legend = c("Hessian", "Louis"),
+       col = cores_cob,
+       lty = c(rep(1, n_cen)),
+       lwd = rep(1, n_cen),
+       pch = c(16, 17),
+       bty = "n")
+
+cenarios <- intersect(names(CENARIOS), unique(resumo$cenario))
+cores_cob <- c(hess = "#B2182B", louis = "#2166AC")
+
+pdf("cob_hess.pdf", width = 18, height = 12)
+
+# Dois blocos 3x3 lado a lado (coluna 4 = espaçador) + linha inferior para a legenda
+mat_layout <- rbind(
+    c( 1,  2,  3,  0,  8,  9, 10),
+    c( 4,  5,  6,  0, 11, 12, 13),
+    c( 7,  0,  0,  0, 14,  0,  0),
+    c(15, 15, 15, 15, 15, 15, 15)
+)
+
+layout(mat_layout,
+       widths  = c(1, 1, 1, 0.25, 1, 1, 1),
+       heights = c(1, 1, 1, 0.25))
+
+par(mar = c(4, 4.2, 2.5, 1), oma = c(0.5, 0, 2.5, 0))
+
+for (cen in cenarios[1:2]) {
+    dc <- subset(resumo, cenario == cen)
+    for (par_nome in nomes_theta) {
+        d <- subset(dc, parametro == par_nome)
+        d <- d[order(d$n_medio), ]
+        plot(d$n_medio, d$cob_hess, type = "b", pch = 16, col = cores_cob["hess"],
+             log = "x", ylim = c(0, 1),
+             xlab = "Average number of events", ylab = "95% CI Coverage", main = par_nome,
+             cex = 2, cex.main = 2, cex.lab = 1.5, cex.axis = 1.5)
+        lines(d$n_medio, d$cob_louis, type = "b", pch = 17, col = cores_cob["louis"], cex = 2)
+        abline(h = 0.95, lty = 2)
+    }
+}
+
+# Títulos de cada cenário centralizados sobre cada bloco (colunas 1:3 e 5:7)
+mtext("Base Scenario",
+      outer = TRUE, side = 3, line = 0.5, at = 0.24, font = 2, cex = 2)
+mtext("Reduced Border Scenario",
+      outer = TRUE, side = 3, line = 0.5, at = 0.76, font = 2, cex = 2)
+
+# Legenda única na faixa inferior
+par(mar = c(0, 0, 0, 0))
+plot.new()
+legend("center",
+       legend = c("Hessian of M-Step", "Louis Correction", "Nominal Value (0.95)"),
+       lty = c(1, 1, 2), pch = c(16, 17, NA),
+       col = c(cores_cob, "black"),
+       horiz = TRUE, bty = "n", cex = 2)
+
+dev.off()
+
+pdf("se_sd_ratio.pdf", width = 18, height = 12)
+
+# Dois blocos 3x3 lado a lado (coluna 4 = espaçador) + linha inferior para a legenda
+mat_layout <- rbind(
+    c( 1,  2,  3,  0,  8,  9, 10),
+    c( 4,  5,  6,  0, 11, 12, 13),
+    c( 7,  0,  0,  0, 14,  0,  0),
+    c(15, 15, 15, 15, 15, 15, 15)
+)
+
+layout(mat_layout,
+       widths  = c(1, 1, 1, 0.25, 1, 1, 1),
+       heights = c(1, 1, 1, 0.25))
+
+par(mar = c(4, 4.2, 2.5, 1), oma = c(0.5, 0, 2.5, 0))
+
+for (cen in cenarios[1:2]) {
+    dc <- subset(resumo, cenario == cen)
+    for (par_nome in nomes_theta) {
+        d <- subset(dc, parametro == par_nome)
+        d <- d[order(d$n_medio), ]
+        plot(d$n_medio, d$razao_se_hess, type = "b", pch = 16, col = cores_cob["hess"],
+             log = "x", ylim = range(c(d$razao_se_hess, d$razao_se_louis, 1)),
+             xlab = "Average number of events", ylab = "95% CI Coverage", main = par_nome,
+             cex = 2, cex.main = 2, cex.lab = 1.5, cex.axis = 1.5)
+        lines(d$n_medio, d$razao_se_louis, type = "b", pch = 17, col = cores_cob["louis"], cex = 2)
+        abline(h = 1, lty = 2)
+    }
+}
+
+# Títulos de cada cenário centralizados sobre cada bloco (colunas 1:3 e 5:7)
+mtext("Base Scenario",
+      outer = TRUE, side = 3, line = 0.5, at = 0.24, font = 2, cex = 2)
+mtext("Reduced Border Scenario",
+      outer = TRUE, side = 3, line = 0.5, at = 0.76, font = 2, cex = 2)
+
+# Legenda única na faixa inferior
+par(mar = c(0, 0, 0, 0))
+plot.new()
+legend("center",
+       legend = c("Hessian of M-Step", "Louis Correction", "Nominal Value (1)"),
+       lty = c(1, 1, 2), pch = c(16, 17, NA),
+       col = c(cores_cob, "black"),
+       horiz = TRUE, bty = "n", cex = 2)
+
+dev.off()

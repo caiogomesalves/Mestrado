@@ -37,6 +37,13 @@ Dispon{\'\i}vel em: \url{https://www.annualreviews.org/doi/10.1146/annurev-earth
 {ASSOCIA{\c C}\~AO BRASILEIRA DE NORMAS T\'ECNICAS. \emph{{NBR} 6028}: Resumo - apresenta{\c c}{\~a}o.
 Rio de Janeiro, 2003. 2~p.}
 
+\bibitem[Choiruddin et al. 2026]{choiruddin_2026}
+\abntrefinfo{Choiruddin et al.}{CHOIRUDDIN et al.}{2026}
+{CHOIRUDDIN, A.; RAHMAN, A.~A.; ANDREAS, C. Algorithms for {Fitting} the {Space}-{Time} {ETAS} {Model} to {Earthquake} {Catalog} {Data}: {A} {Comparative} {Study}.
+\emph{Journal of Agricultural, Biological and Environmental Statistics}, v.~31, n.~1, p. 217--234, mar. 2026.
+ISSN 1085-7117, 1537-2693.
+Dispon{\'\i}vel em: \url{https://link.springer.com/10.1007/s13253-024-00650-w}.}
+
 \bibitem[Comiss{\~a}o Central de P{\'o}s-Gradua{\c c}{\~a}o -- Universidade Estadual de Campinas 2025]{CCPG:006:2025}
 \abntrefinfo{CCPG--UNICAMP}{CCPG--UNICAMP}{2025}
 {COMISS{\~A}O CENTRAL DE P{\'O}S-GRADUA{\c C}{\~A}O -- UNIVERSIDADE ESTADUAL DE CAMPINAS. \emph{Informa\c{c}{\~a}o CCPG/06/2025}.
@@ -46,6 +53,11 @@ Campinas, 2025. 27~p. Dispon{\'\i}vel em: \url{https://prpg.unicamp.br/documento
 \abntrefinfo{Daley \& Vere-Jones}{DALEY; VERE-JONES}{2003}
 {DALEY, D.~J.; VERE-JONES, D. \emph{An introduction to the theory of point processes}. 2nd ed. ed. New York: Springer, 2003.
 ISBN 9780387955414 9780387213378 9780387498355.}
+
+\bibitem[Devroye \& Györfi 1985]{devroye_1985}
+\abntrefinfo{Devroye \& Györfi}{DEVROYE; GYÖRFI}{1985}
+{DEVROYE, L.; GYÖRFI, L. \emph{Nonparametric density estimation: the {L}₁ view}. New York: Wiley, 1985.  (Wiley series in probability and mathematical statistics).
+ISBN 9780471816461.}
 
 \bibitem[Gutenberg \& Richter 1944]{gutenberg_1944}
 \abntrefinfo{Gutenberg \& Richter}{GUTENBERG; RICHTER}{1944}
@@ -88,6 +100,13 @@ Dispon{\'\i}vel em: \url{https://academic.oup.com/jrsssb/article/44/2/226/702763
 \emph{Spatial Statistics}, v.~67, p. 100890, jun. 2025.
 ISSN 22116753.
 Dispon{\'\i}vel em: \url{https://linkinghub.elsevier.com/retrieve/pii/S2211675325000120}.}
+
+\bibitem[McKay et al. 1979]{mckay_1979}
+\abntrefinfo{McKay et al.}{MCKAY et al.}{1979}
+{MCKAY, M.~D.; BECKMAN, R.~J.; CONOVER, W.~J. A {Comparison} of {Three} {Methods} for {Selecting} {Values} of {Input} {Variables} in the {Analysis} of {Output} from a {Computer} {Code}.
+\emph{Technometrics}, v.~21, n.~2, p.~239, maio 1979.
+ISSN 00401706.
+Dispon{\'\i}vel em: \url{https://www.jstor.org/stable/1268522?origin=crossref}.}
 
 \bibitem[Mohler et al. 2011]{mohler_2011}
 \abntrefinfo{Mohler et al.}{MOHLER et al.}{2011}

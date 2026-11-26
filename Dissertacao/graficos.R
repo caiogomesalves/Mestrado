@@ -187,8 +187,8 @@ cat(sprintf("Convergiu: %s | iterações do EM: %d\n", aj_peru$convergiu, aj_per
 
 #====01 Taxa de background contínua====
 salvar_fig("01_background_taxa", function() {
-    mapa(taxa_fina, xf, yf, "Taxa de background estimada",
-         escala = "log10", rotulo = "eventos / ano / 10^4 km^2",
+    mapa(taxa_fina, xf, yf, "",
+         escala = "log10", rotulo = "Events / Year / 10^4 km^2",
          zlim = { zm <- ceiling(log10(max(taxa_fina))); c(zm - DECADAS_ESCALA, zm) },
          extras = function() grandes_eventos("black"))
 }, w = 7.5, h = 6.5)
@@ -215,11 +215,12 @@ salvar_fig("03_declustering_mapa", function() {
         sel <- if (k == 1) bg else !bg
         plot(NA, xlim = c(janela$x0, janela$x1), ylim = c(janela$y0, janela$y1), asp = 1,
              xlab = "Longitude", ylab = "Latitude",
-             main = sprintf("%s (n = %d; %.1f%%)", if (k == 1) "Background" else "Disparados", sum(sel), 100 * mean(sel)))
+             main = sprintf("%s (n = %d; %.1f%%)", if (k == 1) "Background" else "Triggered", sum(sel), 100 * mean(sel)))
         desenhar_costa()
         points(ev$x[sel], ev$y[sel], pch = 16, cex = cex_m[sel],
                col = adjustcolor(if (k == 1) "#2166AC" else "#B2182B", 0.35))
-        grandes_eventos("black"); box()
+        # grandes_eventos("black")
+        box()
     }
 }, w = 11, h = 6)
 
@@ -239,8 +240,8 @@ salvar_fig("04_fracao_background_mapa", function() {
     fr <- ifelse(cont >= N_MIN_PIXEL, soma / cont, NA)
     xa <- colMeans(matrix(x_grid[1:(nrow(fr) * AGREGAR)], nrow = AGREGAR))
     ya <- colMeans(matrix(y_grid[1:(ncol(fr) * AGREGAR)], nrow = AGREGAR))
-    mapa(fr, xa, ya, sprintf("Fração de background por pixel (n >= %d eventos)", N_MIN_PIXEL),
-         col = hcl.colors(100, "Blues 3", rev = TRUE), zlim = c(0, 1), rotulo = "fração de background")
+    mapa(fr, xa, ya, "",
+         col = hcl.colors(100, "Blues 3", rev = TRUE), zlim = c(0, 1), rotulo = "Background fraction")
 }, w = 7.5, h = 6.5)
 
 #====05 Série temporal anual====
@@ -266,16 +267,17 @@ salvar_fig("06_kernels", function() {
     par(mfrow = c(2, 2), mar = c(4.2, 4.5, 3, 1))
     # (a) Omori-Utsu
     tt <- 10^seq(-3, 4, length.out = 300)
-    plot(tt, g_dens(tt, c_par, p_par), type = "l", log = "xy", lwd = 2, xlab = "Tempo após o evento (dias)",
+    plot(tt, g_dens(tt, c_par, p_par), type = "l", log = "xy", lwd = 2, xlab = "Time after the event (days)",
          ylab = "g(t)", main = sprintf("Omori-Utsu (c = %.3g, p = %.3f)", c_par, p_par))
     abline(v = c_par, lty = 3, col = "grey50")
-    legend("bottomleft", sprintf("fração em 1 dia: %.2f | 30 dias: %.2f | 1 ano: %.2f",
+    legend("bottomleft", sprintf("Fraction in 1 day: %.2f | 30 days: %.2f | 1 year: %.2f",
            G_omori(1, c_par, p_par), G_omori(30, c_par, p_par), G_omori(365, c_par, p_par)),
            bty = "n", cex = 0.75)
     # (b) produtividade
     mm <- seq(M0, 8.5, length.out = 100)
-    plot(mm, kappa_func(mm, M0, A_par, alpha_par), type = "l", log = "y", lwd = 2, xlab = "Magnitude",
-         ylab = "Filhos diretos esperados", main = sprintf("Produtividade (A = %.3g, alpha = %.2f)", A_par, alpha_par))
+    plot(mm, kappa_func(mm, M0, A_par, alpha_par), type = "l", # log = "y",
+         lwd = 2, xlab = "Magnitude",
+         ylab = "Expected direct offspring", main = sprintf("Productivity (A = %.3g, alpha = %.2f)", A_par, alpha_par))
     # (c) raio de disparo
     rq <- function(m, prob) sqrt(S_de_m(m) * ((1 - prob)^(-1 / (q_par - 1)) - 1)) * 111
     plot(mm, rq(mm, 0.9), type = "l", log = "y", lwd = 2, lty = 2, xlab = "Magnitude", ylab = "Raio (km)",
@@ -295,6 +297,23 @@ salvar_fig("06_kernels", function() {
     legend("bottomleft", paste("M =", ms), col = cols, lwd = 2, bty = "n")
 }, w = 9, h = 7)
 
+salvar_fig("06_kernels", function() {
+    par(mfrow = c(1, 2), mar = c(4.2, 4.5, 3, 1))
+    # (a) Omori-Utsu
+    tt <- 10^seq(-3, 4, length.out = 300)
+    plot(tt, g_dens(tt, c_par, p_par), type = "l", log = "xy", lwd = 2, xlab = "Time after the event (days)",
+         ylab = "g(t)", main = sprintf("Omori-Utsu (c = %.3g, p = %.3f)", c_par, p_par))
+    abline(v = c_par, lty = 3, col = "grey50")
+    legend("bottomleft", sprintf("Fraction in 1 day: %.2f | 30 days: %.2f | 1 year: %.2f",
+           G_omori(1, c_par, p_par), G_omori(30, c_par, p_par), G_omori(365, c_par, p_par)),
+           bty = "n", cex = 0.75)
+    # (b) produtividade
+    mm <- seq(M0, 8.5, length.out = 100)
+    plot(mm, kappa_func(mm, M0, A_par, alpha_par), type = "l", # log = "y",
+         lwd = 2, xlab = "Magnitude",
+         ylab = "Expected direct offspring", main = sprintf("Productivity (A = %.3g, alpha = %.2f)", A_par, alpha_par))
+}, w = 9, h = 7)
+
 #====07 Gutenberg-Richter====
 salvar_fig("07_gutenberg_richter", function() {
     ms <- seq(M0, max(ev$mag), by = dm_bin)
@@ -312,14 +331,14 @@ salvar_fig("08_convergencia_EM", function() {
     TH <- do.call(rbind, aj_peru$thetas_hist)
     par(mfrow = c(3, 3), mar = c(4, 4.2, 2.5, 1))
     for (k in seq_len(ncol(TH))) {
-        plot(0:(nrow(TH) - 1), TH[, k], type = "b", pch = 16, cex = 0.6, xlab = "Iteração", ylab = colnames(TH)[k],
+        plot(0:(nrow(TH) - 1), TH[, k], type = "b", pch = 16, cex = 0.6, xlab = "Iteration", ylab = colnames(TH)[k],
              main = colnames(TH)[k])
     }
     if (!is.null(aj_peru$rasters_hist)) {
         RH <- aj_peru$rasters_hist
         dif <- vapply(2:length(RH), function(i) max(abs(RH[[i]] - RH[[i - 1]])) / max(abs(RH[[i - 1]])), numeric(1))
-        plot(seq_along(dif), dif, type = "b", pch = 16, cex = 0.6, log = "y", xlab = "Iteração",
-             ylab = "max |Delta raster| relativo", main = "Variação do raster")
+        plot(seq_along(dif), dif, type = "b", pch = 16, cex = 0.6, log = "y", xlab = "Iteration",
+             ylab = "Max relative |Delta raster|", main = "Raster variation")
     }
 }, w = 10, h = 8)
 
